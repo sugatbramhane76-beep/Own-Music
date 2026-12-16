@@ -48,7 +48,7 @@ const moreBtn = $("moreBtn");
 
 function loadPlaylist() {
   try {
-    const saved = localStorage.getItem("sonoraPlaylist");
+    const saved = localStorage.getItem("musicPlaylist");
     const parsed = saved ? JSON.parse(saved) : [];
 
     return Array.isArray(parsed)
@@ -66,7 +66,7 @@ function loadPlaylist() {
 
 function savePlaylist() {
   localStorage.setItem(
-    "sonoraPlaylist",
+    "musicPlaylist",
     JSON.stringify(playlist)
   );
 
@@ -367,7 +367,7 @@ function onYouTubeIframeAPIReady() {
         playerReady = true;
         player.setVolume(70);
 
-        console.log("SONORA Player Ready");
+        console.log("music Player Ready");
 
       },
 
@@ -712,21 +712,6 @@ function previousSong() {
 }
 
 
-// ==========================================
-// 19. VOLUME
-// ==========================================
-
-$("volume").addEventListener("input", event => {
-
-  const value = Number(event.target.value);
-
-  $("volumeValue").textContent = value + "%";
-
-  if (playerReady) {
-    player.setVolume(value);
-  }
-
-});
 
 
 // ==========================================
@@ -749,4 +734,4 @@ function showStatus(message, error = false) {
 
 renderPlaylist();
 
-console.log("SONORA PRO initialized successfully.");
+console.log("music PRO initialized successfully.");
