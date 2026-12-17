@@ -13,7 +13,7 @@
 // Add your NEW restricted YouTube Data API key here.
 // Restrict it to your website domain in Google Cloud.
 
-const API_KEY = "YOUR_YOUTUBE_API_KEY";
+const API_KEY = "AIzaSyCfzspSQbkNdQG7OvGEEJ5im64Vt170OCg";
 
 const API_URL = "https://www.googleapis.com/youtube/v3/search";
 
