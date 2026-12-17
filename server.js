@@ -1,6 +1,6 @@
 
 // ==========================================
-// OWN MUSIC - JAVASCRIPT
+// MY MUSIC - JAVASCRIPT
 // ==========================================
 
 // 1. YOUTUBE API CONFIGURATION
