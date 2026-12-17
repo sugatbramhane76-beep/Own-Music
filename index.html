@@ -8,7 +8,6 @@
 
 <title>MY MUSIC | Your Music Universe</title>
 
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -20,11 +19,11 @@
     --pink:#ed82b7;
     --lavender:#c9a5ff;
     --peach:#ffd6cf;
-    --white:#ffffff;
+    --white:#fff;
     --text:#35234b;
     --muted:#877697;
     --border:#d9c4ed;
-    --card:rgba(255,255,255,.75);
+    --card:rgba(255,255,255,.82);
 }
 
 * {
@@ -50,7 +49,13 @@ body {
         linear-gradient(135deg,#fff8ff,#f0e7ff,#fff0ee);
 }
 
-/* BACKGROUND MUSIC ATMOSPHERE */
+button,input {
+    font-family:inherit;
+}
+
+button {
+    -webkit-tap-highlight-color:transparent;
+}
 
 #musicBackground {
     position:fixed;
@@ -99,7 +104,7 @@ header {
     display:flex;
     align-items:center;
     justify-content:space-between;
-    background:rgba(255,255,255,.78);
+    background:rgba(255,255,255,.88);
     border-bottom:1px solid rgba(160,115,200,.17);
     backdrop-filter:blur(22px);
     box-shadow:0 5px 25px #8f64b010;
@@ -228,10 +233,8 @@ nav a:hover::after {
     margin:0 auto 35px;
     padding:7px;
     border-radius:50%;
-    background:linear-gradient(135deg,#ed8dbd,#a77bff,#ffcfad,#ffffff);
-    box-shadow:
-        0 0 25px #c68eea88,
-        0 0 65px #efa8d666;
+    background:linear-gradient(135deg,#ed8dbd,#a77bff,#ffcfad,#fff);
+    box-shadow:0 0 25px #c68eea88,0 0 65px #efa8d666;
     animation:photoGlow 4s ease-in-out infinite alternate;
 }
 
@@ -328,10 +331,12 @@ section {
     display:flex;
     gap:10px;
     padding:9px;
-    background:rgba(255,255,255,.8);
+    background:rgba(255,255,255,.9);
     border:1px solid #d9c3ed;
     border-radius:50px;
     box-shadow:0 12px 40px #9b70bb18;
+    position:relative;
+    z-index:20;
 }
 
 .search-box input {
@@ -367,6 +372,112 @@ section {
 .search-box button:disabled {
     opacity:.6;
     cursor:wait;
+}
+
+/* LIVE SUGGESTIONS */
+
+.suggestion-wrapper {
+    position:relative;
+    width:100%;
+}
+
+.suggestions {
+    display:none;
+    position:absolute;
+    top:calc(100% + 9px);
+    left:0;
+    width:100%;
+    background:rgba(255,255,255,.98);
+    border:1px solid #dfc9ed;
+    border-radius:20px;
+    box-shadow:0 18px 45px #76528b25;
+    overflow:hidden;
+    z-index:50;
+    max-height:360px;
+    overflow-y:auto;
+    backdrop-filter:blur(20px);
+}
+
+.suggestions.show {
+    display:block;
+    animation:dropIn .2s ease;
+}
+
+@keyframes dropIn {
+    from {
+        opacity:0;
+        transform:translateY(-7px);
+    }
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.suggestion-heading {
+    padding:13px 17px 8px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:1.5px;
+    color:#a18bad;
+}
+
+.suggestion-heading button {
+    border:0;
+    background:none;
+    color:#ce80ae;
+    font-size:10px;
+    cursor:pointer;
+}
+
+.suggestion-item {
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:12px 17px;
+    cursor:pointer;
+    transition:.2s;
+    color:#65477d;
+    font-size:12px;
+}
+
+.suggestion-item:hover,
+.suggestion-item:focus {
+    background:#f7efff;
+    outline:none;
+}
+
+.suggestion-icon {
+    width:33px;
+    height:33px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    background:#f2e6ff;
+    color:#9c69c7;
+    flex-shrink:0;
+    font-size:14px;
+}
+
+.suggestion-item span:nth-child(2) {
+    flex:1;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.suggestion-arrow {
+    color:#b18bc8;
+}
+
+.suggestion-empty {
+    padding:18px;
+    text-align:center;
+    font-size:11px;
+    color:#a18bad;
 }
 
 .filters {
@@ -423,7 +534,7 @@ section {
 }
 
 .video-card {
-    background:rgba(255,255,255,.82);
+    background:rgba(255,255,255,.88);
     border:1px solid #e6d7ef;
     border-radius:18px;
     overflow:hidden;
@@ -499,13 +610,13 @@ section {
     cursor:pointer;
 }
 
-/* MUSIC PLAYER */
+/* PLAYER */
 
 .music-card {
     width:min(850px,100%);
     margin:auto;
     padding:28px;
-    background:rgba(255,255,255,.78);
+    background:rgba(255,255,255,.82);
     border:1px solid #dfc9ed;
     border-radius:27px;
     box-shadow:0 20px 65px #a37ab624;
@@ -620,15 +731,10 @@ section {
     animation:equalizer .7s ease-in-out infinite alternate;
 }
 
-.bar:nth-child(2n) {
-    animation-delay:.2s;
-}
+.bar:nth-child(2n) {animation-delay:.2s;}
+.bar:nth-child(3n) {animation-delay:.4s;}
 
-.bar:nth-child(3n) {
-    animation-delay:.4s;
-}
-
-/* PLAYLIST */
+/* PLAYLIST AND HISTORY */
 
 .playlist-container {
     width:min(850px,100%);
@@ -642,6 +748,7 @@ section {
     margin-bottom:20px;
     color:#80658f;
     font-size:12px;
+    gap:10px;
 }
 
 .playlist-item {
@@ -652,7 +759,7 @@ section {
     margin-bottom:12px;
     border:1px solid #e5d5ed;
     border-radius:16px;
-    background:rgba(255,255,255,.78);
+    background:rgba(255,255,255,.82);
     box-shadow:0 5px 20px #9870ad10;
     transition:.3s;
 }
@@ -695,6 +802,7 @@ section {
     cursor:pointer;
     font-size:10px;
     transition:.3s;
+    flex-shrink:0;
 }
 
 .playlist-item button:hover {
@@ -720,6 +828,29 @@ section {
     font-weight:700;
 }
 
+/* HISTORY SECTION */
+
+.history-section {
+    padding-top:30px;
+}
+
+.history-badge {
+    display:inline-block;
+    margin-left:8px;
+    padding:5px 10px;
+    background:#f1e6ff;
+    color:#9468bc;
+    border-radius:20px;
+    font-family:Inter,sans-serif;
+    font-size:10px;
+    vertical-align:middle;
+}
+
+.history-time {
+    font-size:9px !important;
+    color:#b08dbd !important;
+}
+
 /* FOOTER */
 
 footer {
@@ -740,9 +871,7 @@ footer span {
 /* ANIMATIONS */
 
 @keyframes shine {
-    to {
-        background-position:250% center;
-    }
+    to {background-position:250% center;}
 }
 
 @keyframes equalizer {
@@ -768,23 +897,14 @@ footer span {
         grid-template-columns:repeat(2,minmax(0,1fr));
     }
 
-    nav {
-        gap:13px;
-    }
-
-    nav a {
-        font-size:9px;
-    }
-
-    .header-status {
-        display:none;
-    }
+    nav {gap:13px;}
+    nav a {font-size:9px;}
+    .header-status {display:none;}
 }
 
 /* MOBILE */
 
 @media(max-width:650px) {
-
     body {
         background:
             radial-gradient(ellipse at 15% 5%,#ffdce9 0%,transparent 43%),
@@ -804,13 +924,8 @@ footer span {
         letter-spacing:3px;
     }
 
-    .menu-toggle {
-        display:block;
-    }
-
-    .header-right {
-        gap:12px;
-    }
+    .menu-toggle {display:block;}
+    .header-right {gap:12px;}
 
     nav {
         display:none;
@@ -819,7 +934,7 @@ footer span {
         left:0;
         width:100%;
         padding:15px 20px;
-        background:rgba(255,255,255,.97);
+        background:rgba(255,255,255,.98);
         border-bottom:1px solid #e5d4ee;
         flex-direction:column;
         align-items:stretch;
@@ -827,9 +942,7 @@ footer span {
         box-shadow:0 15px 25px #805b9515;
     }
 
-    nav.open {
-        display:flex;
-    }
+    nav.open {display:flex;}
 
     nav a {
         display:block;
@@ -838,9 +951,7 @@ footer span {
         font-size:11px;
     }
 
-    nav a::after {
-        display:none;
-    }
+    nav a::after {display:none;}
 
     .hero {
         min-height:76vh;
@@ -863,9 +974,7 @@ footer span {
         letter-spacing:3px;
     }
 
-    .hero-subtitle {
-        font-size:23px;
-    }
+    .hero-subtitle {font-size:23px;}
 
     .hero p {
         font-size:8px;
@@ -877,13 +986,9 @@ footer span {
         font-size:10px;
     }
 
-    section {
-        padding:60px 14px;
-    }
+    section {padding:60px 14px;}
 
-    .section-title {
-        font-size:39px;
-    }
+    .section-title {font-size:39px;}
 
     .section-subtitle {
         font-size:9px;
@@ -906,45 +1011,39 @@ footer span {
         font-size:9px;
     }
 
+    .suggestions {
+        border-radius:15px;
+        max-height:300px;
+    }
+
     .results-grid {
         grid-template-columns:1fr;
         gap:17px;
     }
 
-    .video-details h3 {
-        font-size:13px;
-    }
+    .video-details h3 {font-size:13px;}
 
     .music-card {
         padding:14px;
         border-radius:19px;
     }
 
-    .now-playing {
-        gap:13px;
-    }
+    .now-playing {gap:13px;}
 
     .now-playing img {
         width:82px;
         height:82px;
     }
 
-    .now-playing h3 {
-        font-size:23px;
-    }
-
-    .now-playing p {
-        font-size:10px;
-    }
+    .now-playing h3 {font-size:23px;}
+    .now-playing p {font-size:10px;}
 
     .player-screen {
         min-height:190px;
         border-radius:12px;
     }
 
-    .player-controls {
-        gap:13px;
-    }
+    .player-controls {gap:13px;}
 
     .control {
         width:44px;
@@ -966,26 +1065,18 @@ footer span {
         height:48px;
     }
 
-    .playlist-text h4 {
-        font-size:10px;
-    }
+    .playlist-text h4 {font-size:10px;}
 
-    .playlist-item button {
-        padding:9px;
-    }
+    .playlist-item button {padding:9px;}
 
-    .playlist-toolbar {
-        font-size:10px;
-    }
+    .playlist-toolbar {font-size:10px;}
 
     .clear-btn {
         padding:9px 11px;
         font-size:9px;
     }
 
-    .music-note {
-        font-size:22px;
-    }
+    .music-note {font-size:22px;}
 
     footer {
         padding:35px 12px;
@@ -995,21 +1086,15 @@ footer span {
 }
 
 @media(max-width:360px) {
-    .logo {
-        font-size:16px;
-    }
+    .logo {font-size:16px;}
+    .hero h1 {font-size:45px;}
 
-    .hero h1 {
-        font-size:45px;
-    }
+    .search-box button {padding:11px 9px;}
 
-    .search-box button {
-        padding:11px 9px;
-    }
+    .player-screen {min-height:160px;}
 
-    .player-screen {
-        min-height:160px;
-    }
+    .playlist-item {gap:6px;}
+    .playlist-item button {padding:8px;}
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -1032,28 +1117,25 @@ footer span {
 <!-- HEADER -->
 
 <header>
-
     <div class="logo">Sugat<span>.</span>@</div>
 
     <div class="header-right">
-
         <nav id="mainNav">
             <a href="#home">HOME</a>
             <a href="#search">DISCOVER</a>
             <a href="#player">PLAYER</a>
             <a href="#playlist">PLAYLIST</a>
+            <a href="#history">HISTORY</a>
         </nav>
 
         <div class="header-status">● MUSIC ONLINE</div>
 
         <button class="menu-toggle"
-            id="menuToggle"
-            aria-label="Toggle navigation"
-            aria-expanded="false"
-            onclick="toggleMenu()">☰</button>
-
+                id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                onclick="toggleMenu()">☰</button>
     </div>
-
 </header>
 
 <main>
@@ -1097,16 +1179,27 @@ footer span {
 
     <div class="search-container">
 
-        <div class="search-box">
+        <div class="suggestion-wrapper">
 
-            <input type="search"
-                id="searchInput"
-                placeholder="Search any song, artist or music video..."
-                autocomplete="off">
+            <div class="search-box">
 
-            <button id="searchBtn" onclick="searchMusic()">
-                SEARCH ↗
-            </button>
+                <input type="search"
+                    id="searchInput"
+                    placeholder="Search any song, artist or music video..."
+                    autocomplete="off"
+                    aria-label="Search music"
+                    aria-controls="suggestions"
+                    aria-expanded="false">
+
+                <button id="searchBtn" onclick="searchMusic()">
+                    SEARCH ↗
+                </button>
+
+            </div>
+
+            <!-- LIVE SEARCH SUGGESTIONS -->
+
+            <div class="suggestions" id="suggestions"></div>
 
         </div>
 
@@ -1177,15 +1270,7 @@ footer span {
             <div id="youtubePlayer"></div>
         </div>
 
-        <div class="visualizer" id="visualizer">
-
-            <script>
-                for(let i=0;i<30;i++){
-                    document.write('<div class="bar"></div>');
-                }
-            </script>
-
-        </div>
+        <div class="visualizer" id="visualizer"></div>
 
         <div class="player-controls">
 
@@ -1241,6 +1326,37 @@ footer span {
 
 </section>
 
+<!-- WATCH HISTORY -->
+
+<section id="history" class="history-section">
+
+    <h2 class="section-title">
+        Recently Played
+        <span class="history-badge">HISTORY</span>
+    </h2>
+
+    <p class="section-subtitle">
+        YOUR RECENTLY WATCHED MUSIC VIDEOS
+    </p>
+
+    <div class="playlist-container">
+
+        <div class="playlist-toolbar">
+
+            <span id="historyCount">0 videos watched</span>
+
+            <button class="clear-btn" onclick="clearHistory()">
+                CLEAR HISTORY
+            </button>
+
+        </div>
+
+        <div id="historyItems"></div>
+
+    </div>
+
+</section>
+
 </main>
 
 <!-- FOOTER -->
@@ -1248,18 +1364,16 @@ footer span {
 <footer>
 
     <div>MADE WITH <span>♥</span> AND MUSIC</div>
-
     <div>MY MUSIC — YOUR PERSONAL MUSIC UNIVERSE</div>
-
     <div>Unofficial music discovery interface.</div>
-
-    <div>All videos and music belong to their respective MYers.</div>
+    <div>All videos and music belong to their respective owners.</div>
 
 </footer>
 
 <!-- YOUTUBE API -->
 
 <script src="https://www.youtube.com/iframe_api"></script>
+<script src="server.js"></script>
 
 <script>
 
@@ -1267,10 +1381,12 @@ footer span {
 // 1. YOUTUBE API CONFIGURATION
 // ==========================================
 
+// Replace with your own restricted YouTube Data API key.
+// Do not publish an unrestricted API key in frontend code.
+
 const API_KEY = "AIzaSyCfzspSQbkNdQG7OvGEEJ5im64Vt170OCg";
 
-const API_URL =
-"https://www.googleapis.com/youtube/v3/search";
+const API_URL ="https://www.googleapis.com/youtube/v3/search";
 
 const MAX_RESULTS = 15;
 const REGION = "IN";
@@ -1289,12 +1405,17 @@ let nextPageToken = "";
 
 let selectedOrder = "relevance";
 
-let playlist = loadPlaylist();
+let playlist = loadStorage("musicPlaylist");
+let watchHistory = loadStorage("musicWatchHistory");
+let searchHistory = loadStorage("musicSearchHistory");
 
 let currentPlaylistIndex = -1;
 
 let isPlaying = false;
 let isSearching = false;
+
+let suggestionTimer = null;
+let historyRenderTimer = null;
 
 
 // ==========================================
@@ -1307,10 +1428,53 @@ const searchInput = $("searchInput");
 const resultsContainer = $("results");
 const statusBox = $("status");
 const moreBtn = $("moreBtn");
+const suggestionsBox = $("suggestions");
 
 
 // ==========================================
-// 4. MOBILE NAVIGATION
+// 4. SAFE LOCAL STORAGE
+// ==========================================
+
+function loadStorage(key) {
+
+    try {
+
+        const saved = localStorage.getItem(key);
+        const parsed = saved ? JSON.parse(saved) : [];
+
+        return Array.isArray(parsed) ? parsed : [];
+
+    } catch(error) {
+
+        console.error("Storage read error:",error);
+        return [];
+
+    }
+
+}
+
+function saveStorage(key,data) {
+
+    try {
+
+        localStorage.setItem(key,JSON.stringify(data));
+        return true;
+
+    } catch(error) {
+
+        console.error("Storage save error:",error);
+
+        alert("Unable to save data. Browser storage may be full.");
+
+        return false;
+
+    }
+
+}
+
+
+// ==========================================
+// 5. MOBILE NAVIGATION
 // ==========================================
 
 function toggleMenu() {
@@ -1331,7 +1495,7 @@ function toggleMenu() {
 
 document.querySelectorAll("#mainNav a").forEach(link => {
 
-    link.addEventListener("click", () => {
+    link.addEventListener("click",() => {
 
         $("mainNav").classList.remove("open");
 
@@ -1348,56 +1512,354 @@ document.querySelectorAll("#mainNav a").forEach(link => {
 
 
 // ==========================================
-// 5. PLAYLIST STORAGE
+// 6. SEARCH HISTORY
 // ==========================================
 
-function loadPlaylist() {
+function saveSearchHistory(query) {
 
-    try {
+    query = query.trim();
 
-        const saved =
-            localStorage.getItem("musicPlaylist");
+    if(!query) return;
 
-        const parsed = saved ? JSON.parse(saved) : [];
+    searchHistory = searchHistory.filter(
+        item => item.toLowerCase() !== query.toLowerCase()
+    );
 
-        return Array.isArray(parsed)
-            ? parsed.filter(song =>
-                song &&
-                typeof song.id === "string" &&
-                typeof song.title === "string"
-            )
-            : [];
+    searchHistory.unshift(query);
 
-    } catch(error) {
+    // Keep the latest 15 searches.
 
-        return [];
+    searchHistory = searchHistory.slice(0,15);
 
-    }
+    saveStorage("musicSearchHistory",searchHistory);
 
 }
 
-function savePlaylist() {
+function removeSearchHistory(query) {
 
-    try {
+    searchHistory = searchHistory.filter(
+        item => item !== query
+    );
 
-        localStorage.setItem(
-            "musicPlaylist",
-            JSON.stringify(playlist)
+    saveStorage("musicSearchHistory",searchHistory);
+
+    showSuggestions(searchInput.value);
+
+}
+
+function clearSearchHistory() {
+
+    if(!searchHistory.length) return;
+
+    if(!confirm("Clear all recent searches?")) return;
+
+    searchHistory = [];
+
+    saveStorage("musicSearchHistory",searchHistory);
+
+    showSuggestions(searchInput.value);
+
+}
+
+
+// ==========================================
+// 7. LIVE SEARCH SUGGESTIONS
+// ==========================================
+
+// These suggestions are local examples.
+// Recent searches are added automatically.
+
+const popularSuggestions = [
+
+    "Arijit Singh",
+    "Shreya Ghoshal",
+    "Hindi romantic songs",
+    "Bollywood hits",
+    "Latest Bollywood songs",
+    "Lofi songs",
+    "English pop songs",
+    "Punjabi songs",
+    "Atif Aslam",
+    "Taylor Swift",
+    "Arijit Singh new songs",
+    "A.R. Rahman",
+    "KK songs",
+    "Sonu Nigam"
+
+];
+
+
+function getSuggestions(query) {
+
+    const normalized = query.toLowerCase().trim();
+
+    let suggestions = [];
+
+    // Previously searched queries first.
+
+    searchHistory.forEach(item => {
+
+        if(
+            item.toLowerCase().includes(normalized) &&
+            !suggestions.some(
+                s => s.toLowerCase() === item.toLowerCase()
+            )
+        ) {
+
+            suggestions.push(item);
+
+        }
+
+    });
+
+    // Add matching popular suggestions.
+
+    popularSuggestions.forEach(item => {
+
+        if(
+            item.toLowerCase().includes(normalized) &&
+            !suggestions.some(
+                s => s.toLowerCase() === item.toLowerCase()
+            )
+        ) {
+
+            suggestions.push(item);
+
+        }
+
+    });
+
+    return suggestions.slice(0,8);
+
+}
+
+
+function showSuggestions(query = "") {
+
+    const cleanQuery = query.trim();
+
+    if(!cleanQuery) {
+
+        const recent = searchHistory.slice(0,6);
+
+        if(!recent.length) {
+
+            suggestionsBox.classList.remove("show");
+
+            searchInput.setAttribute("aria-expanded","false");
+
+            return;
+
+        }
+
+        renderSuggestionList(
+            recent,
+            "RECENT SEARCHES",
+            true
         );
 
-        renderPlaylist();
-
-    } catch(error) {
-
-        alert("Unable to save playlist. Storage may be full.");
+        return;
 
     }
+
+    const suggestions = getSuggestions(cleanQuery);
+
+    if(!suggestions.length) {
+
+        suggestionsBox.innerHTML = `
+            <div class="suggestion-empty">
+                No suggestions found. Press SEARCH to discover music.
+            </div>
+        `;
+
+        suggestionsBox.classList.add("show");
+
+        searchInput.setAttribute("aria-expanded","true");
+
+        return;
+
+    }
+
+    renderSuggestionList(
+        suggestions,
+        "SUGGESTED MUSIC",
+        false
+    );
 
 }
 
 
+function renderSuggestionList(items,heading,isRecent) {
+
+    suggestionsBox.innerHTML = "";
+
+    const header = document.createElement("div");
+
+    header.className = "suggestion-heading";
+
+    const title = document.createElement("span");
+
+    title.textContent = heading;
+
+    header.appendChild(title);
+
+    if(isRecent) {
+
+        const clear = document.createElement("button");
+
+        clear.textContent = "CLEAR";
+
+        clear.onclick = event => {
+
+            event.stopPropagation();
+
+            clearSearchHistory();
+
+        };
+
+        header.appendChild(clear);
+
+    }
+
+    suggestionsBox.appendChild(header);
+
+    items.forEach(item => {
+
+        const row = document.createElement("div");
+
+        row.className = "suggestion-item";
+
+        row.tabIndex = 0;
+
+        const icon = document.createElement("span");
+
+        icon.className = "suggestion-icon";
+
+        icon.textContent = isRecent ? "◷" : "♫";
+
+        const text = document.createElement("span");
+
+        text.textContent = item;
+
+        const arrow = document.createElement("span");
+
+        arrow.className = "suggestion-arrow";
+
+        arrow.textContent = "↗";
+
+        row.append(icon,text,arrow);
+
+        row.addEventListener("click",() => {
+
+            selectSuggestion(item);
+
+        });
+
+        row.addEventListener("keydown",event => {
+
+            if(event.key === "Enter") {
+
+                selectSuggestion(item);
+
+            }
+
+        });
+
+        suggestionsBox.appendChild(row);
+
+    });
+
+    suggestionsBox.classList.add("show");
+
+    searchInput.setAttribute("aria-expanded","true");
+
+}
+
+
+function selectSuggestion(query) {
+
+    searchInput.value = query;
+
+    hideSuggestions();
+
+    searchMusic();
+
+}
+
+
+function hideSuggestions() {
+
+    suggestionsBox.classList.remove("show");
+
+    searchInput.setAttribute("aria-expanded","false");
+
+}
+
+
+// Listen while typing.
+
+searchInput.addEventListener("input",() => {
+
+    clearTimeout(suggestionTimer);
+
+    suggestionTimer = setTimeout(() => {
+
+        showSuggestions(searchInput.value);
+
+    },120);
+
+});
+
+
+// Show recent searches when the input is focused.
+
+searchInput.addEventListener("focus",() => {
+
+    showSuggestions(searchInput.value);
+
+});
+
+
+// Close suggestions when clicking outside.
+
+document.addEventListener("click",event => {
+
+    if(
+        !event.target.closest(".suggestion-wrapper")
+    ) {
+
+        hideSuggestions();
+
+    }
+
+});
+
+
+// Keyboard support.
+
+searchInput.addEventListener("keydown",event => {
+
+    if(event.key === "Enter") {
+
+        event.preventDefault();
+
+        hideSuggestions();
+
+        searchMusic();
+
+    }
+
+    if(event.key === "Escape") {
+
+        hideSuggestions();
+
+    }
+
+});
+
+
 // ==========================================
-// 6. YOUTUBE MUSIC SEARCH
+// 8. YOUTUBE MUSIC SEARCH
 // ==========================================
 
 async function searchMusic(pageToken = "") {
@@ -1406,11 +1868,11 @@ async function searchMusic(pageToken = "") {
 
     if(
         !API_KEY ||
-        API_KEY === "YOUR_NEW_YOUTUBE_API_KEY"
+        API_KEY === "YOUR_YOUTUBE_API_KEY"
     ) {
 
         showStatus(
-            "Please configure your YouTube API key in JavaScript.",
+            "Please add your YouTube API key in JavaScript.",
             true
         );
 
@@ -1420,7 +1882,10 @@ async function searchMusic(pageToken = "") {
 
     if(!query) {
 
-        showStatus("Enter a song or artist name first.",true);
+        showStatus(
+            "Enter a song or artist name first.",
+            true
+        );
 
         return;
 
@@ -1430,7 +1895,10 @@ async function searchMusic(pageToken = "") {
 
     isSearching = true;
 
+    hideSuggestions();
+
     $("searchBtn").disabled = true;
+
     $("searchBtn").textContent = "SEARCHING...";
 
     if(!pageToken) {
@@ -1442,6 +1910,8 @@ async function searchMusic(pageToken = "") {
         nextPageToken = "";
 
         moreBtn.style.display = "none";
+
+        saveSearchHistory(query);
 
     }
 
@@ -1532,7 +2002,9 @@ async function searchMusic(pageToken = "") {
 
         if(!searchResults.length) {
 
-            showStatus("No results found. Try another search.");
+            showStatus(
+                "No results found. Try another search."
+            );
 
         } else {
 
@@ -1564,7 +2036,7 @@ async function searchMusic(pageToken = "") {
 
 
 // ==========================================
-// 7. DISPLAY RESULTS
+// 9. DISPLAY SEARCH RESULTS
 // ==========================================
 
 function displayResults(videos,append = false) {
@@ -1655,7 +2127,7 @@ function displayResults(videos,append = false) {
 
 
 // ==========================================
-// 8. LOAD MORE
+// 10. LOAD MORE
 // ==========================================
 
 function loadMore() {
@@ -1670,7 +2142,7 @@ function loadMore() {
 
 
 // ==========================================
-// 9. SEARCH FILTERS
+// 11. SEARCH FILTERS
 // ==========================================
 
 document.querySelectorAll(".filter").forEach(button => {
@@ -1686,25 +2158,19 @@ document.querySelectorAll(".filter").forEach(button => {
 
         selectedOrder = button.dataset.order;
 
-        searchMusic();
+        if(searchInput.value.trim()) {
+
+            searchMusic();
+
+        }
 
     });
 
 });
 
-searchInput.addEventListener("keydown",event => {
-
-    if(event.key === "Enter") {
-
-        searchMusic();
-
-    }
-
-});
-
 
 // ==========================================
-// 10. YOUTUBE IFRAME PLAYER
+// 12. YOUTUBE IFRAME PLAYER
 // ==========================================
 
 function onYouTubeIframeAPIReady() {
@@ -1780,7 +2246,10 @@ function onYouTubeIframeAPIReady() {
                     true
                 );
 
-                console.error("YouTube player error:",event.data);
+                console.error(
+                    "YouTube player error:",
+                    event.data
+                );
 
             }
 
@@ -1792,7 +2261,198 @@ function onYouTubeIframeAPIReady() {
 
 
 // ==========================================
-// 11. PLAY SONG
+// 13. WATCH HISTORY MANAGEMENT
+// ==========================================
+
+function addToHistory(video) {
+
+    if(!video || !video.id) return;
+
+    // Remove the old entry so the latest play moves to the top.
+
+    watchHistory = watchHistory.filter(
+        song => song.id !== video.id
+    );
+
+    const historyVideo = {
+
+        ...video,
+
+        watchedAt:new Date().toISOString()
+
+    };
+
+    watchHistory.unshift(historyVideo);
+
+    // Keep the latest 50 watched videos.
+
+    watchHistory = watchHistory.slice(0,50);
+
+    saveStorage(
+        "musicWatchHistory",
+        watchHistory
+    );
+
+    renderHistory();
+
+}
+
+
+function removeFromHistory(index) {
+
+    watchHistory.splice(index,1);
+
+    saveStorage(
+        "musicWatchHistory",
+        watchHistory
+    );
+
+    renderHistory();
+
+}
+
+
+function clearHistory() {
+
+    if(!watchHistory.length) return;
+
+    if(!confirm("Clear your entire watch history?")) return;
+
+    watchHistory = [];
+
+    saveStorage(
+        "musicWatchHistory",
+        watchHistory
+    );
+
+    renderHistory();
+
+}
+
+
+function formatWatchedTime(dateString) {
+
+    if(!dateString) return "Recently played";
+
+    const date = new Date(dateString);
+
+    if(Number.isNaN(date.getTime())) {
+        return "Recently played";
+    }
+
+    return date.toLocaleString([],{
+        day:"numeric",
+        month:"short",
+        hour:"2-digit",
+        minute:"2-digit"
+    });
+
+}
+
+
+function renderHistory() {
+
+    const container = $("historyItems");
+
+    $("historyCount").textContent =
+        watchHistory.length + " videos watched";
+
+    container.innerHTML = "";
+
+    if(!watchHistory.length) {
+
+        const empty = document.createElement("div");
+
+        empty.className = "empty";
+
+        empty.textContent =
+            "♫ No recently played videos yet. Start listening to build your history.";
+
+        container.appendChild(empty);
+
+        return;
+
+    }
+
+    watchHistory.forEach((song,index) => {
+
+        const item = document.createElement("div");
+
+        item.className = "playlist-item";
+
+        const image = document.createElement("img");
+
+        image.src = song.thumbnail || "";
+
+        image.alt = song.title;
+
+        image.loading = "lazy";
+
+        const text = document.createElement("div");
+
+        text.className = "playlist-text";
+
+        const title = document.createElement("h4");
+
+        title.textContent = song.title;
+
+        const channel = document.createElement("p");
+
+        channel.textContent =
+            song.channel || "YouTube";
+
+        const time = document.createElement("p");
+
+        time.className = "history-time";
+
+        time.textContent =
+            "◷ " + formatWatchedTime(song.watchedAt);
+
+        text.append(title,channel,time);
+
+        const play = document.createElement("button");
+
+        play.textContent = "▶";
+
+        play.setAttribute(
+            "aria-label",
+            "Replay " + song.title
+        );
+
+        play.addEventListener("click",() => {
+
+            currentPlaylistIndex = -1;
+
+            playSong(song);
+
+        });
+
+        const remove = document.createElement("button");
+
+        remove.textContent = "✕";
+
+        remove.setAttribute(
+            "aria-label",
+            "Remove " + song.title + " from history"
+        );
+
+        remove.addEventListener("click",() => {
+
+            removeFromHistory(index);
+
+        });
+
+        item.append(image,text,play,remove);
+
+        container.appendChild(item);
+
+    });
+
+}
+
+
+// ==========================================
+// 14. PLAY SONG
 // ==========================================
 
 function playSong(video) {
@@ -1818,6 +2478,12 @@ function playSong(video) {
 
     $("currentThumbnail").src = video.thumbnail;
 
+    // Add the video to recently played history.
+
+    addToHistory(video);
+
+    // Load video using official YouTube embedded player.
+
     player.loadVideoById(video.id);
 
     $("player").scrollIntoView({
@@ -1828,7 +2494,7 @@ function playSong(video) {
 
 
 // ==========================================
-// 12. PLAYER CONTROLS
+// 15. PLAYER CONTROLS
 // ==========================================
 
 function togglePlay() {
@@ -1857,7 +2523,7 @@ function togglePlay() {
 
 
 // ==========================================
-// 13. PLAYLIST MANAGEMENT
+// 16. PLAYLIST MANAGEMENT
 // ==========================================
 
 function addToPlaylist(video) {
@@ -1877,6 +2543,8 @@ function addToPlaylist(video) {
     playlist.push(video);
 
     savePlaylist();
+
+    renderPlaylist();
 
     alert("Added to your music playlist!");
 
@@ -1898,6 +2566,8 @@ function removeFromPlaylist(index) {
     }
 
     savePlaylist();
+
+    renderPlaylist();
 
 }
 
@@ -1954,7 +2624,8 @@ function renderPlaylist() {
 
         const channel = document.createElement("p");
 
-        channel.textContent = song.channel || "YouTube";
+        channel.textContent =
+            song.channel || "YouTube";
 
         text.append(title,channel);
 
@@ -1962,7 +2633,10 @@ function renderPlaylist() {
 
         play.textContent = "▶";
 
-        play.setAttribute("aria-label","Play "+song.title);
+        play.setAttribute(
+            "aria-label",
+            "Play " + song.title
+        );
 
         play.addEventListener("click",() => {
 
@@ -1974,7 +2648,10 @@ function renderPlaylist() {
 
         remove.textContent = "✕";
 
-        remove.setAttribute("aria-label","Remove "+song.title);
+        remove.setAttribute(
+            "aria-label",
+            "Remove " + song.title
+        );
 
         remove.addEventListener("click",() => {
 
@@ -2018,11 +2695,13 @@ function clearPlaylist() {
 
     savePlaylist();
 
+    renderPlaylist();
+
 }
 
 
 // ==========================================
-// 14. NEXT AND PREVIOUS
+// 17. NEXT AND PREVIOUS
 // ==========================================
 
 function nextSong() {
@@ -2115,7 +2794,7 @@ function previousSong() {
 
 
 // ==========================================
-// 15. STATUS MESSAGE
+// 18. STATUS MESSAGE
 // ==========================================
 
 function showStatus(message,error = false) {
@@ -2129,7 +2808,7 @@ function showStatus(message,error = false) {
 
 
 // ==========================================
-// 16. FLOATING MUSICAL NOTES
+// 19. FLOATING MUSICAL NOTES
 // ==========================================
 
 const musicBackground = $("musicBackground");
@@ -2172,7 +2851,7 @@ createMusicNotes();
 
 
 // ==========================================
-// 17. ANIMATED LIGHT PARTICLES
+// 20. ANIMATED LIGHT PARTICLES
 // ==========================================
 
 const canvas = $("stars");
@@ -2180,6 +2859,8 @@ const canvas = $("stars");
 const ctx = canvas.getContext("2d");
 
 let particles = [];
+
+let animationFrame = null;
 
 function resizeCanvas() {
 
@@ -2200,7 +2881,8 @@ function resizeCanvas() {
 
     particles = [];
 
-    const count = window.innerWidth < 650 ? 35 : 75;
+    const count =
+        window.innerWidth < 650 ? 35 : 75;
 
     for(let i=0;i<count;i++) {
 
@@ -2257,9 +2939,10 @@ function drawStars() {
 
     });
 
-    requestAnimationFrame(drawStars);
+    animationFrame = requestAnimationFrame(drawStars);
 
 }
+
 
 window.addEventListener("resize",resizeCanvas);
 
@@ -2269,12 +2952,41 @@ drawStars();
 
 
 // ==========================================
-// 18. INITIALIZATION
+// 21. VISUALIZER BARS
+// ==========================================
+
+function createVisualizer() {
+
+    const visualizer = $("visualizer");
+
+    for(let i=0;i<30;i++) {
+
+        const bar = document.createElement("div");
+
+        bar.className = "bar";
+
+        visualizer.appendChild(bar);
+
+    }
+
+}
+
+createVisualizer();
+
+
+// ==========================================
+// 22. INITIALIZATION
 // ==========================================
 
 renderPlaylist();
 
+renderHistory();
+
 console.log("MY MUSIC initialized successfully.");
+
+console.log("Search suggestions enabled.");
+
+console.log("Recently played history enabled.");
 
 </script>
 
