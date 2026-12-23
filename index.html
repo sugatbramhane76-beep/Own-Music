@@ -1195,6 +1195,157 @@ animation-iteration-count:1!important;
 scroll-behavior:auto!important;
 }
 }
+/* =====================================
+   GEET PROFILE PHOTO UPLOAD
+===================================== */
+
+.profile-photo{
+    position:relative;
+    cursor:pointer;
+    transition:box-shadow .4s ease;
+}
+
+.profile-photo img{
+    transition:filter .3s ease;
+}
+
+/* Circular rotation while music plays */
+
+.profile-photo.playing img{
+    animation:profileSpin 12s linear infinite;
+}
+
+@keyframes profileSpin{
+    from{
+        transform:rotate(0deg);
+    }
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+/* Profile photo glow while playing */
+
+.profile-photo.playing{
+    animation:playingGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes playingGlow{
+    from{
+        box-shadow:0 0 20px #a77bdb,
+                   0 0 35px #ed8dbd;
+    }
+    to{
+        box-shadow:0 0 35px #ed8dbd,
+                   0 0 75px #a77bdb;
+    }
+}
+
+/* Upload button */
+
+.profile-upload-btn{
+    display:block;
+    margin:15px auto 20px;
+    padding:11px 23px;
+    border:1px solid #d9a9df;
+    border-radius:30px;
+    background:linear-gradient(120deg,#a77bdb,#e58dbb);
+    color:white;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.profile-upload-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 0 20px #e58dbb88;
+}
+
+#profileUpload{
+    display:none;
+}
+
+/* =====================================
+   PROFILE SOUND WAVE
+===================================== */
+
+.profile-wave{
+    height:48px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:5px;
+    margin:5px auto 15px;
+}
+
+.profile-wave span{
+    width:4px;
+    height:5px;
+    border-radius:10px;
+    background:linear-gradient(
+        to top,
+        #a77bdb,
+        #ed8dbd,
+        #ff8dc7
+    );
+    box-shadow:0 0 8px #d78bc9;
+}
+
+.profile-wave.playing span{
+    animation:profileWave .65s ease-in-out infinite alternate;
+}
+
+.profile-wave.playing span:nth-child(2n){
+    animation-delay:.15s;
+}
+
+.profile-wave.playing span:nth-child(3n){
+    animation-delay:.3s;
+}
+
+.profile-wave.playing span:nth-child(4n){
+    animation-delay:.45s;
+}
+
+@keyframes profileWave{
+    0%{
+        height:5px;
+    }
+    50%{
+        height:32px;
+    }
+    100%{
+        height:12px;
+    }
+}
+
+/* Mobile adjustments */
+
+@media(max-width:700px){
+    .profile-photo{
+        width:155px;
+        height:155px;
+    }
+
+    .profile-upload-btn{
+        font-size:9px;
+        padding:10px 19px;
+    }
+
+    .profile-wave{
+        height:40px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    .profile-photo.playing img,
+    .profile-photo.playing,
+    .profile-wave.playing span{
+        animation:none!important;
+    }
+}
 </style>
 </head>
 
@@ -1420,8 +1571,54 @@ aria-expanded="false">☰</button>
 
 <div class="eyebrow">WELCOME TO YOUR MUSIC UNIVERSE</div>
 
-<div class="profile-photo">
-<img src="sugat.jpg" alt="Profile Photo">
+<!-- GEET PROFILE PHOTO -->
+
+<div class="profile-photo" id="profilePhoto">
+
+    <img
+        id="profileImage"
+        src="sugat.jpg"
+        alt="GEET Profile Photo"
+    >
+
+</div>
+
+<!-- PROFILE PHOTO UPLOAD -->
+
+<input
+    type="file"
+    id="profileUpload"
+    accept="image/png,image/jpeg,image/webp"
+>
+
+<button
+    class="profile-upload-btn"
+    id="uploadProfileBtn"
+    type="button"
+>
+    📷 CHANGE PROFILE PHOTO
+</button>
+
+<!-- PROFILE SOUND WAVE -->
+
+<div class="profile-wave" id="profileWave">
+
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+
 </div>
 
 <h1>Listen Geet</h1>
@@ -1527,7 +1724,6 @@ alt="Current song thumbnail">
 
 <div class="player-note">
 Created and Designed by Sugat Bramhane.<br>
-Playback and availability are subject to YouTube.
 </div>
 
 </div>
@@ -2024,6 +2220,283 @@ const resultsContainer=$("results");
 const statusBox=$("status");
 const moreBtn=$("moreBtn");
 const suggestionsBox=$("suggestions");
+
+/* =====================================
+   GEET PROFILE PHOTO SYSTEM
+   IndexedDB Photo Storage
+===================================== */
+
+const profileImage = $("profileImage");
+const profilePhoto = $("profilePhoto");
+const profileUpload = $("profileUpload");
+const uploadProfileBtn = $("uploadProfileBtn");
+const profileWave = $("profileWave");
+
+let profileDB = null;
+let profileObjectURL = null;
+
+/* OPEN DATABASE */
+
+function openProfileDatabase(){
+
+    return new Promise((resolve,reject)=>{
+
+        const request = indexedDB.open(
+            "GEET_Profile_Database",
+            1
+        );
+
+        request.onupgradeneeded = event => {
+
+            const db = event.target.result;
+
+            if(!db.objectStoreNames.contains("photos")){
+
+                db.createObjectStore("photos");
+
+            }
+
+        };
+
+        request.onsuccess = event => {
+
+            profileDB = event.target.result;
+
+            resolve(profileDB);
+
+        };
+
+        request.onerror = () => {
+
+            reject(request.error);
+
+        };
+
+    });
+
+}
+/* =====================================
+   GEET PROFILE MUSIC ANIMATION
+===================================== */
+
+function setProfilePlaying(playing){
+
+    if(playing){
+
+        profilePhoto.classList.add("playing");
+
+        profileWave.classList.add("playing");
+
+    }else{
+
+        profilePhoto.classList.remove("playing");
+
+        profileWave.classList.remove("playing");
+
+    }
+
+}
+
+/* SAVE PROFILE PHOTO */
+
+function saveProfilePhoto(blob){
+
+    return new Promise((resolve,reject)=>{
+
+        const transaction = profileDB.transaction(
+            "photos",
+            "readwrite"
+        );
+
+        const store = transaction.objectStore("photos");
+
+        store.put(blob,"profilePhoto");
+
+        transaction.oncomplete = () => resolve(true);
+
+        transaction.onerror = () => reject(transaction.error);
+
+    });
+
+}
+
+/* LOAD SAVED PHOTO */
+
+function loadProfilePhoto(){
+
+    if(!profileDB)return;
+
+    const transaction = profileDB.transaction(
+        "photos",
+        "readonly"
+    );
+
+    const store = transaction.objectStore("photos");
+
+    const request = store.get("profilePhoto");
+
+    request.onsuccess = () => {
+
+        const savedPhoto = request.result;
+
+        if(savedPhoto){
+
+            displayProfilePhoto(savedPhoto);
+
+        }
+
+    };
+
+}
+
+/* DISPLAY PHOTO */
+
+function displayProfilePhoto(blob){
+
+    if(profileObjectURL){
+
+        URL.revokeObjectURL(profileObjectURL);
+
+    }
+
+    profileObjectURL = URL.createObjectURL(blob);
+
+    profileImage.src = profileObjectURL;
+
+}
+
+/* UPLOAD BUTTON */
+
+uploadProfileBtn.addEventListener("click",()=>{
+
+    profileUpload.click();
+
+});
+
+/* PROCESS UPLOADED PHOTO */
+
+profileUpload.addEventListener("change",async event=>{
+
+    const file = event.target.files[0];
+
+    if(!file)return;
+
+    if(!file.type.startsWith("image/")){
+
+        alert("Please select a valid image.");
+
+        return;
+
+    }
+
+    if(file.size > 8 * 1024 * 1024){
+
+        alert("Please select an image smaller than 8 MB.");
+
+        profileUpload.value = "";
+
+        return;
+
+    }
+
+    try{
+
+        uploadProfileBtn.disabled = true;
+
+        uploadProfileBtn.textContent = "UPLOADING...";
+
+        /*
+        Resize the image to reduce
+        browser storage requirements.
+        */
+
+        const bitmap = await createImageBitmap(file);
+
+        const maxSize = 1000;
+
+        const scale = Math.min(
+            1,
+            maxSize / Math.max(bitmap.width,bitmap.height)
+        );
+
+        const canvas = document.createElement("canvas");
+
+        canvas.width = Math.round(bitmap.width * scale);
+        canvas.height = Math.round(bitmap.height * scale);
+
+        const context = canvas.getContext("2d");
+
+        context.drawImage(
+            bitmap,
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+        bitmap.close();
+
+        const compressedPhoto = await new Promise((resolve,reject)=>{
+
+            canvas.toBlob(blob=>{
+
+                if(blob){
+
+                    resolve(blob);
+
+                }else{
+
+                    reject(new Error("Image processing failed."));
+
+                }
+
+            },"image/jpeg",0.85);
+
+        });
+
+        await saveProfilePhoto(compressedPhoto);
+
+        displayProfilePhoto(compressedPhoto);
+
+        alert("Your GEET profile photo has been updated!");
+
+    }catch(error){
+
+        console.error("Profile upload error:",error);
+
+        alert("Unable to save your photo. Please try another image.");
+
+    }finally{
+
+        uploadProfileBtn.disabled = false;
+
+        uploadProfileBtn.textContent = "📷 CHANGE PROFILE PHOTO";
+
+        profileUpload.value = "";
+
+    }
+
+});
+
+/* INITIALIZE PROFILE DATABASE */
+
+async function initializeProfilePhoto(){
+
+    try{
+
+        await openProfileDatabase();
+
+        loadProfilePhoto();
+
+    }catch(error){
+
+        console.error("Profile database error:",error);
+
+    }
+
+}
+
+initializeProfilePhoto();
 
 /* =================================
    13. LOCAL STORAGE
@@ -2547,73 +3020,98 @@ if(searchInput.value.trim())searchMusic();
 
 function onYouTubeIframeAPIReady(){
 
-player=new YT.Player("youtubePlayer",{
+    console.log("YouTube API loaded.");
 
-width:"100%",
-height:"100%",
-videoId:"",
+    player = new YT.Player("youtubePlayer", {
 
-playerVars:{
-playsinline:1,
-controls:1,
-rel:0,
-enablejsapi:1
-},
+        width: "100%",
+        height: "100%",
+        videoId: "",
 
-events:{
+        playerVars: {
+            playsinline: 1,
+            controls: 1,
+            rel: 0,
+            enablejsapi: 1
+        },
 
-onReady:function(){
+        events: {
 
-playerReady=true;
-console.log("GEET Player Ready");
+            onReady: function(event){
 
-},
+                playerReady = true;
 
-onStateChange:function(event){
+                console.log("GEET YouTube Player Ready!");
 
-if(event.data===YT.PlayerState.PLAYING){
+            },
 
-isPlaying=true;
-$("playBtn").textContent="Ⅱ";
-$("visualizer").classList.add("playing");
+            onStateChange: function(event){
+
+                if(event.data === YT.PlayerState.PLAYING){
+
+                    isPlaying = true;
+
+                    $("playBtn").textContent = "Ⅱ";
+
+                    $("visualizer").classList.add("playing");
+
+                    // Activate profile photo animation
+                    setProfilePlaying(true);
+
+                }
+
+                else if(
+                    event.data === YT.PlayerState.PAUSED ||
+                    event.data === YT.PlayerState.ENDED
+                ){
+
+                    isPlaying = false;
+
+                    $("playBtn").textContent = "▶";
+
+                    $("visualizer").classList.remove("playing");
+
+                    // Stop profile photo animation
+                    setProfilePlaying(false);
+
+                }
+
+                // Automatically play next song
+                if(event.data === YT.PlayerState.ENDED){
+
+                    nextSong();
+
+                }
+
+            },
+
+            onError: function(event){
+
+                isPlaying = false;
+
+                $("playBtn").textContent = "▶";
+
+                $("visualizer").classList.remove("playing");
+
+                setProfilePlaying(false);
+
+                showStatus(
+                    "Unable to play this video. Please try another song.",
+                    true
+                );
+
+                console.error(
+                    "YouTube Player Error:",
+                    event.data
+                );
+
+            }
+
+        }
+
+    });
 
 }
-
-else if(
-event.data===YT.PlayerState.PAUSED||
-event.data===YT.PlayerState.ENDED
-){
-
-isPlaying=false;
-$("playBtn").textContent="▶";
-$("visualizer").classList.remove("playing");
-
-}
-
-if(event.data===YT.PlayerState.ENDED){
-nextSong();
-}
-
-},
-
-onError:function(event){
-
-isPlaying=false;
-$("playBtn").textContent="▶";
-$("visualizer").classList.remove("playing");
-
-showStatus("This video cannot be played here. Try another video.",true);
-
-console.error("YouTube player error:",event.data);
-
-}
-
-}
-
-});
-
-}
-
 /* =================================
    22. WATCH HISTORY
 ================================= */
@@ -2754,7 +3252,7 @@ function playSong(video){
 
 if(!playerReady){
 
-showStatus("YouTube player is still loading. Please wait.",true);
+showStatus("GEET player is still loading. Please wait.",true);
 return;
 
 }
