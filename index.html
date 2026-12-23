@@ -4,1138 +4,1412 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7edff">
-
-<title>MY MUSIC | Your Music Universe</title>
+<meta name="theme-color" content="#10051f">
+<title>GEET | Music Universe</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
-    --bg:#f8f1ff;
-    --purple:#8955cf;
-    --pink:#ed82b7;
-    --lavender:#c9a5ff;
-    --peach:#ffd6cf;
-    --white:#fff;
-    --text:#35234b;
-    --muted:#877697;
-    --border:#d9c4ed;
-    --card:rgba(255,255,255,.82);
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--cyan:#00f5ff;
+--purple:#a855f7;
+--pink:#ff36c7;
+--bg:#f8f1ff;
+--text:#35234b;
+--muted:#877697;
+--border:#d9c4ed;
 }
 
-* {
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+body{
+min-height:100vh;
+font-family:Inter,Arial,sans-serif;
+overflow-x:hidden;
 }
 
-html {
-    scroll-behavior:smooth;
-    scroll-padding-top:90px;
+/* LOGIN BACKGROUND */
+
+#loginPage{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+position:fixed;
+inset:0;
+overflow-y:auto;
+z-index:1000;
+background:#10051f;
+color:white;
+padding:25px 12px;
 }
 
-body {
-    min-height:100vh;
-    font-family:Inter,sans-serif;
-    color:var(--text);
-    overflow-x:hidden;
-    background:
-        radial-gradient(ellipse at 10% 10%,#ffd9eb 0%,transparent 35%),
-        radial-gradient(ellipse at 90% 15%,#ded0ff 0%,transparent 38%),
-        radial-gradient(ellipse at 50% 65%,#fff0dc 0%,transparent 42%),
-        linear-gradient(135deg,#fff8ff,#f0e7ff,#fff0ee);
+.login-background{
+position:fixed;
+inset:0;
+background:
+radial-gradient(ellipse at 20% 20%,#54206f,transparent 45%),
+radial-gradient(ellipse at 80% 80%,#46104c,transparent 45%),
+#10051f;
+z-index:-3;
 }
 
-button,input {
-    font-family:inherit;
+.orb{
+position:absolute;
+width:280px;
+height:280px;
+border-radius:50%;
+filter:blur(85px);
+opacity:.45;
+animation:floatOrb 9s ease-in-out infinite alternate;
 }
 
-button {
-    -webkit-tap-highlight-color:transparent;
+.orb.one{background:#a020f0;top:5%;left:10%}
+.orb.two{background:#e843b7;right:8%;bottom:5%;animation-delay:-4s}
+.orb.three{background:#ff168a;left:40%;bottom:-25%;animation-delay:-2s}
+
+@keyframes floatOrb{
+from{transform:translate(0,0) scale(1)}
+to{transform:translate(80px,-60px) scale(1.2)}
 }
 
-#musicBackground {
-    position:fixed;
-    inset:0;
-    z-index:-2;
-    pointer-events:none;
-    overflow:hidden;
+#loginMusic,#loginParticles{
+position:fixed;
+inset:0;
+overflow:hidden;
+pointer-events:none;
 }
 
-.music-note {
-    position:absolute;
-    color:rgba(145,91,195,.19);
-    font-size:30px;
-    animation:floatNote linear infinite;
-    user-select:none;
+#loginMusic{z-index:-1}
+#loginParticles{z-index:-2}
+
+.login-note{
+position:absolute;
+bottom:-70px;
+color:rgba(255,54,199,.65);
+font-size:25px;
+animation:loginFloat linear infinite;
+text-shadow:0 0 15px #ff36c7;
 }
 
-@keyframes floatNote {
-    0% {
-        transform:translateY(110vh) rotate(0deg);
-        opacity:0;
-    }
-    15% {opacity:.8;}
-    85% {opacity:.6;}
-    100% {
-        transform:translateY(-15vh) rotate(35deg);
-        opacity:0;
-    }
+@keyframes loginFloat{
+0%{transform:translateY(0) rotate(0deg);opacity:0}
+15%{opacity:.8}
+85%{opacity:.7}
+100%{transform:translateY(-115vh) rotate(360deg);opacity:0}
 }
 
-#stars {
-    position:fixed;
-    inset:0;
-    z-index:-1;
-    pointer-events:none;
+.star{
+position:absolute;
+width:3px;
+height:3px;
+border-radius:50%;
+background:#ff72d2;
+box-shadow:0 0 12px #ff36c7;
+animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:.15;transform:scale(.7)}
+to{opacity:1;transform:scale(1.5)}
+}
+
+/* LOGIN CARD */
+
+.login-card{
+width:min(430px,94vw);
+padding:35px 30px;
+border:1px solid rgba(255,54,199,.4);
+border-radius:25px;
+background:rgba(30,10,43,.91);
+backdrop-filter:blur(22px);
+box-shadow:0 0 45px rgba(255,54,199,.12),
+inset 0 0 25px rgba(168,85,247,.08);
+position:relative;
+overflow:hidden;
+animation:appear .8s ease both;
+}
+
+.login-card:before{
+content:"";
+position:absolute;
+width:200%;
+height:2px;
+left:-50%;
+top:0;
+background:linear-gradient(90deg,transparent,#a855f7,#ff36c7,transparent);
+animation:scan 5s linear infinite;
+}
+
+@keyframes scan{
+from{transform:translateX(-40%)}
+to{transform:translateX(40%)}
+}
+
+@keyframes appear{
+from{opacity:0;transform:translateY(30px) scale(.96)}
+to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.login-logo{
+width:75px;
+height:75px;
+margin:0 auto 17px;
+display:grid;
+place-items:center;
+border:1px solid #ff36c7;
+border-radius:22px;
+color:#ff72d2;
+font-size:34px;
+background:rgba(255,54,199,.08);
+box-shadow:0 0 28px rgba(255,54,199,.2);
+transform:rotate(-5deg);
+}
+
+.login-card h1{
+text-align:center;
+font-family:Orbitron,sans-serif;
+font-size:30px;
+letter-spacing:5px;
+background:linear-gradient(90deg,white,#ff72d2,#a855f7);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+
+.login-subtitle{
+text-align:center;
+color:#c7a8d7;
+font-size:10px;
+letter-spacing:2px;
+margin:10px 0 25px;
+}
+
+.form-heading{
+text-align:center;
+font-family:"Cormorant Garamond",serif;
+font-size:30px;
+color:white;
+margin-bottom:6px;
+}
+
+.form-description{
+text-align:center;
+font-size:11px;
+color:#c4a8d1;
+margin-bottom:25px;
+}
+
+.login-field{margin-bottom:18px}
+
+.login-field label{
+display:block;
+font-size:10px;
+color:#e4cde9;
+margin-bottom:9px;
+letter-spacing:1px;
+}
+
+.login-input-wrap{
+display:flex;
+align-items:center;
+border:1px solid #59395f;
+background:rgba(255,255,255,.035);
+border-radius:11px;
+transition:.3s;
+}
+
+.login-input-wrap:focus-within{
+border-color:#ff36c7;
+box-shadow:0 0 17px rgba(255,54,199,.15);
+}
+
+.login-input-wrap .symbol{
+padding-left:14px;
+color:#ff72d2;
+font-size:18px;
+}
+
+.login-input-wrap input{
+min-width:0;
+width:100%;
+padding:14px 12px;
+background:transparent;
+border:none;
+outline:none;
+color:white;
+font-size:13px;
+}
+
+.login-input-wrap input::placeholder{color:#a88ba9}
+
+.phone-prefix{
+padding-left:13px;
+color:#ff72d2;
+font-size:13px;
+font-weight:700;
+white-space:nowrap;
+}
+
+.eye{
+border:none;
+background:transparent;
+color:#ff72d2;
+cursor:pointer;
+padding:10px 13px;
+font-size:17px;
+}
+
+.login-options{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+font-size:11px;
+margin:4px 0 22px;
+color:#d1b8d8;
+}
+
+.remember{display:flex;align-items:center;gap:7px}
+.remember input{accent-color:#ff36c7}
+
+.login-card a{
+color:#ff72d2;
+text-decoration:none;
+cursor:pointer;
+}
+
+.login-btn{
+width:100%;
+padding:15px;
+color:white;
+background:linear-gradient(100deg,#a855f7,#ed55bc);
+border:none;
+border-radius:11px;
+font-size:12px;
+font-weight:800;
+letter-spacing:2px;
+cursor:pointer;
+transition:.3s;
+}
+
+.login-btn:hover{
+transform:translateY(-2px);
+box-shadow:0 0 25px rgba(255,54,199,.35);
+}
+
+.login-btn:disabled{opacity:.6;cursor:wait}
+
+.divider{
+display:flex;
+align-items:center;
+gap:12px;
+color:#b59ab9;
+font-size:10px;
+margin:22px 0;
+}
+
+.divider:before,.divider:after{
+content:"";
+flex:1;
+height:1px;
+background:#59395f;
+}
+
+.secondary-btn{
+width:100%;
+padding:13px;
+border:1px solid #704a80;
+color:white;
+border-radius:10px;
+background:transparent;
+cursor:pointer;
+transition:.3s;
+font-size:12px;
+}
+
+.secondary-btn:hover{
+border-color:#ff36c7;
+background:rgba(255,54,199,.1);
+}
+
+.switch-text{
+text-align:center;
+font-size:11px;
+color:#c4a8d1;
+margin-top:20px;
+}
+
+.switch-text button{
+border:0;
+background:none;
+color:#ff72d2;
+font-weight:700;
+cursor:pointer;
+font-size:11px;
+}
+
+#loginMessage{
+min-height:18px;
+font-size:11px;
+text-align:center;
+margin-top:13px;
+line-height:1.5;
+}
+
+.login-footer{
+text-align:center;
+color:#b59ab9;
+font-size:10px;
+margin-top:20px;
+}
+
+.login-status{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:7px;
+margin-top:18px;
+font-size:9px;
+color:#c4a8d1;
+letter-spacing:1px;
+}
+
+.status-dot{
+width:6px;
+height:6px;
+border-radius:50%;
+background:#3cffae;
+box-shadow:0 0 8px #3cffae;
+}
+
+/* MUSIC WEBSITE */
+
+#musicPage{
+display:none;
+min-height:100vh;
+color:var(--text);
+overflow-x:hidden;
+background:
+radial-gradient(ellipse at 10% 10%,#ffd9eb 0%,transparent 35%),
+radial-gradient(ellipse at 90% 15%,#ded0ff 0%,transparent 38%),
+radial-gradient(ellipse at 50% 65%,#fff0dc 0%,transparent 42%),
+linear-gradient(135deg,#fff8ff,#f0e7ff,#fff0ee);
+}
+
+#musicPage button,#musicPage input{font-family:inherit}
+
+#musicBackground,#stars{
+position:fixed;
+inset:0;
+z-index:0;
+pointer-events:none;
+overflow:hidden;
+}
+
+.music-note{
+position:absolute;
+color:rgba(145,91,195,.22);
+font-size:30px;
+animation:floatNote linear infinite;
+user-select:none;
+}
+
+@keyframes floatNote{
+0%{transform:translateY(110vh) rotate(0deg);opacity:0}
+15%{opacity:.8}
+85%{opacity:.6}
+100%{transform:translateY(-15vh) rotate(35deg);opacity:0}
 }
 
 /* HEADER */
 
-header {
-    position:sticky;
-    top:0;
-    z-index:100;
-    min-height:76px;
-    padding:14px 6%;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    background:rgba(255,255,255,.88);
-    border-bottom:1px solid rgba(160,115,200,.17);
-    backdrop-filter:blur(22px);
-    box-shadow:0 5px 25px #8f64b010;
+#musicPage header{
+position:sticky;
+top:0;
+z-index:100;
+min-height:76px;
+padding:14px 5%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+background:rgba(255,255,255,.92);
+border-bottom:1px solid rgba(160,115,200,.17);
+backdrop-filter:blur(22px);
+box-shadow:0 5px 25px #8f64b010;
 }
 
-.logo {
-    font-size:23px;
-    font-weight:800;
-    letter-spacing:4px;
-    white-space:nowrap;
-    color:#593578;
+.logo{
+font-size:23px;
+font-weight:800;
+letter-spacing:4px;
+white-space:nowrap;
+color:#593578;
 }
 
-.logo span {
-    color:#e77bb5;
+.logo span{color:#e77bb5}
+
+.header-right{
+display:flex;
+align-items:center;
+gap:16px;
 }
 
-.header-right {
-    display:flex;
-    align-items:center;
-    gap:25px;
+#mainNav{
+display:flex;
+align-items:center;
+gap:20px;
 }
 
-nav {
-    display:flex;
-    align-items:center;
-    gap:25px;
+#mainNav a{
+text-decoration:none;
+color:#725b85;
+font-size:10px;
+font-weight:700;
+letter-spacing:1px;
+transition:.3s;
 }
 
-nav a {
-    position:relative;
-    text-decoration:none;
-    color:#725b85;
-    font-size:10px;
-    font-weight:700;
-    letter-spacing:1.2px;
-    transition:.3s;
+#mainNav a:hover{color:#a05bc9}
+
+.header-status{
+font-size:9px;
+letter-spacing:1px;
+color:#9669ae;
+white-space:nowrap;
 }
 
-nav a:hover {
-    color:#a05bc9;
+/* NEW PERSONALIZED GREETING */
+
+.welcome-user{
+display:flex;
+align-items:center;
+gap:7px;
+padding:10px 15px;
+border:1px solid #e8c6df;
+border-radius:25px;
+background:linear-gradient(120deg,#fff0f8,#f3e8ff);
+color:#8150a1;
+font-size:12px;
+font-weight:700;
+white-space:nowrap;
+box-shadow:0 4px 15px #b67bc31a;
 }
 
-nav a::after {
-    content:"";
-    position:absolute;
-    left:0;
-    bottom:-8px;
-    width:0;
-    height:2px;
-    background:#df83ba;
-    transition:.3s;
+.welcome-user .wave{
+font-size:17px;
 }
 
-nav a:hover::after {
-    width:100%;
+.welcome-user strong{
+color:#d35a9e;
 }
 
-.header-status {
-    font-size:9px;
-    letter-spacing:2px;
-    color:#9669ae;
-    white-space:nowrap;
+.logout-btn{
+padding:10px 15px;
+border:1px solid #e4bfd8;
+border-radius:25px;
+background:#fff0f7;
+color:#ba5d91;
+font-size:10px;
+font-weight:700;
+cursor:pointer;
 }
 
-.menu-toggle {
-    display:none;
-    width:42px;
-    height:42px;
-    border:1px solid #d9c0ed;
-    border-radius:13px;
-    background:white;
-    color:#8151ae;
-    font-size:22px;
-    cursor:pointer;
+.menu-toggle{
+display:none;
+width:40px;
+height:40px;
+border:1px solid #d9c0ed;
+border-radius:12px;
+background:white;
+color:#8151ae;
+font-size:20px;
+cursor:pointer;
+}
+
+#musicPage main,#musicPage footer{
+position:relative;
+z-index:1;
 }
 
 /* HERO */
 
-.hero {
-    min-height:85vh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    flex-direction:column;
-    text-align:center;
-    padding:75px 20px;
-    position:relative;
+.hero{
+min-height:85vh;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+text-align:center;
+padding:75px 20px;
 }
 
-.hero::before,
-.hero::after {
-    content:"";
-    position:absolute;
-    width:250px;
-    height:250px;
-    border-radius:50%;
-    filter:blur(70px);
-    opacity:.5;
-    z-index:-1;
+.eyebrow{
+font-size:10px;
+letter-spacing:5px;
+color:#a36dbb;
+margin-bottom:25px;
+font-weight:700;
 }
 
-.hero::before {
-    background:#eab4ff;
-    left:4%;
-    top:20%;
+.profile-photo{
+width:210px;
+height:210px;
+margin:0 auto 35px;
+padding:7px;
+border-radius:50%;
+background:linear-gradient(135deg,#ed8dbd,#a77bff,#ffcfad,#fff);
+box-shadow:0 0 25px #c68eea88,0 0 65px #efa8d666;
+animation:photoGlow 4s ease-in-out infinite alternate;
 }
 
-.hero::after {
-    background:#ffc9d9;
-    right:4%;
-    bottom:10%;
+.profile-photo img{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:50%;
+display:block;
+border:4px solid white;
 }
 
-.eyebrow {
-    font-size:10px;
-    letter-spacing:6px;
-    color:#a36dbb;
-    margin-bottom:25px;
-    font-weight:700;
+.hero h1{
+font-family:"Cormorant Garamond",serif;
+font-size:clamp(65px,13vw,145px);
+line-height:.9;
+font-weight:600;
+letter-spacing:8px;
+background:linear-gradient(120deg,#8751c4,#e17caf,#9862ce,#e89cb9);
+background-size:250% auto;
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+animation:shine 7s linear infinite;
 }
 
-.profile-photo {
-    width:230px;
-    height:230px;
-    margin:0 auto 35px;
-    padding:7px;
-    border-radius:50%;
-    background:linear-gradient(135deg,#ed8dbd,#a77bff,#ffcfad,#fff);
-    box-shadow:0 0 25px #c68eea88,0 0 65px #efa8d666;
-    animation:photoGlow 4s ease-in-out infinite alternate;
+.hero-subtitle{
+margin-top:25px;
+font-family:"Cormorant Garamond",serif;
+font-size:30px;
+font-style:italic;
+color:#79558f;
 }
 
-.profile-photo img {
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    object-position:center;
-    border-radius:50%;
-    display:block;
-    border:4px solid white;
+.hero p{
+margin-top:15px;
+color:#987da9;
+font-size:10px;
+letter-spacing:4px;
 }
 
-.hero h1 {
-    font-family:"Cormorant Garamond",serif;
-    font-size:clamp(65px,13vw,145px);
-    line-height:.9;
-    font-weight:600;
-    letter-spacing:9px;
-    background:linear-gradient(120deg,#8751c4,#e17caf,#9862ce,#e89cb9);
-    background-size:250% auto;
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
-    animation:shine 7s linear infinite;
-    filter:drop-shadow(0 5px 15px #a47ac933);
+.hero-btn{
+margin-top:38px;
+padding:16px 38px;
+background:linear-gradient(120deg,#a77bdb,#e58dbb);
+border:0;
+border-radius:40px;
+color:white;
+letter-spacing:2px;
+font-size:11px;
+font-weight:700;
+cursor:pointer;
+transition:.3s;
 }
 
-.hero-subtitle {
-    margin-top:25px;
-    font-family:"Cormorant Garamond",serif;
-    font-size:30px;
-    font-style:italic;
-    color:#79558f;
-}
-
-.hero p {
-    margin-top:15px;
-    color:#987da9;
-    font-size:10px;
-    letter-spacing:4px;
-}
-
-.hero-btn {
-    margin-top:38px;
-    padding:16px 38px;
-    background:linear-gradient(120deg,#a77bdb,#e58dbb);
-    border:0;
-    border-radius:40px;
-    color:white;
-    letter-spacing:3px;
-    font-size:11px;
-    font-weight:700;
-    cursor:pointer;
-    transition:.3s;
-    box-shadow:0 10px 25px #bd83ce44;
-}
-
-.hero-btn:hover {
-    transform:translateY(-4px);
-    box-shadow:0 15px 35px #bd83ce66;
-}
+.hero-btn:hover{transform:translateY(-4px)}
 
 /* SECTIONS */
 
-section {
-    padding:85px 20px;
+#musicPage section{padding:80px 20px}
+
+.section-title{
+text-align:center;
+font-family:"Cormorant Garamond",serif;
+font-size:50px;
+font-weight:600;
+color:#730bbe;
 }
 
-.section-title {
-    text-align:center;
-    font-family:"Cormorant Garamond",serif;
-    font-size:50px;
-    font-weight:600;
-    color:#730bbe;
-}
-
-.section-subtitle {
-    text-align:center;
-    font-size:10px;
-    color:#a18bad;
-    letter-spacing:3px;
-    margin:12px 0 40px;
+.section-subtitle{
+text-align:center;
+font-size:10px;
+color:#a18bad;
+letter-spacing:3px;
+margin:12px 0 40px;
 }
 
 /* SEARCH */
 
-.search-container {
-    width:min(1050px,100%);
-    margin:auto;
+.search-container{
+width:min(1050px,100%);
+margin:auto;
 }
 
-.search-box {
-    display:flex;
-    gap:10px;
-    padding:9px;
-    background:rgba(255,255,255,.9);
-    border:1px solid #d9c3ed;
-    border-radius:50px;
-    box-shadow:0 12px 40px #9b70bb18;
-    position:relative;
-    z-index:20;
+.suggestion-wrapper{position:relative;width:100%}
+
+.search-box{
+display:flex;
+gap:10px;
+padding:9px;
+background:rgba(255,255,255,.9);
+border:1px solid #d9c3ed;
+border-radius:50px;
+box-shadow:0 12px 40px #9b70bb18;
+position:relative;
+z-index:20;
 }
 
-.search-box input {
-    flex:1;
-    min-width:0;
-    padding:13px 20px;
-    background:transparent;
-    border:none;
-    outline:none;
-    color:#51366b;
-    font-size:14px;
+.search-box input{
+flex:1;
+min-width:0;
+padding:13px 20px;
+background:transparent;
+border:none;
+outline:none;
+color:#51366b;
+font-size:14px;
 }
 
-.search-box input::placeholder {
-    color:#a99ab4;
+.search-box button{
+padding:14px 30px;
+background:linear-gradient(120deg,#a77bdb,#df8dbd);
+border:0;
+border-radius:40px;
+color:white;
+cursor:pointer;
+font-weight:700;
 }
 
-.search-box button {
-    padding:14px 30px;
-    background:linear-gradient(120deg,#a77bdb,#df8dbd);
-    border:0;
-    border-radius:40px;
-    color:white;
-    cursor:pointer;
-    font-weight:700;
-    transition:.3s;
+.suggestions{
+display:none;
+position:absolute;
+top:calc(100% + 9px);
+left:0;
+width:100%;
+background:white;
+border:1px solid #dfc9ed;
+border-radius:20px;
+box-shadow:0 18px 45px #76528b25;
+overflow:hidden;
+z-index:50;
+max-height:360px;
+overflow-y:auto;
 }
 
-.search-box button:hover {
-    transform:scale(1.04);
+.suggestions.show{display:block}
+
+.suggestion-heading{
+padding:13px 17px 8px;
+display:flex;
+justify-content:space-between;
+font-size:9px;
+font-weight:800;
+letter-spacing:1.5px;
+color:#a18bad;
 }
 
-.search-box button:disabled {
-    opacity:.6;
-    cursor:wait;
+.suggestion-heading button{
+border:0;
+background:none;
+color:#ce80ae;
+cursor:pointer;
 }
 
-/* LIVE SUGGESTIONS */
-
-.suggestion-wrapper {
-    position:relative;
-    width:100%;
+.suggestion-item{
+display:flex;
+align-items:center;
+gap:13px;
+padding:12px 17px;
+cursor:pointer;
+color:#65477d;
+font-size:12px;
 }
 
-.suggestions {
-    display:none;
-    position:absolute;
-    top:calc(100% + 9px);
-    left:0;
-    width:100%;
-    background:rgba(255,255,255,.98);
-    border:1px solid #dfc9ed;
-    border-radius:20px;
-    box-shadow:0 18px 45px #76528b25;
-    overflow:hidden;
-    z-index:50;
-    max-height:360px;
-    overflow-y:auto;
-    backdrop-filter:blur(20px);
+.suggestion-item:hover{background:#f7efff}
+
+.suggestion-icon{
+width:33px;
+height:33px;
+border-radius:50%;
+display:grid;
+place-items:center;
+background:#f2e6ff;
+color:#9c69c7;
 }
 
-.suggestions.show {
-    display:block;
-    animation:dropIn .2s ease;
+.suggestion-item span:nth-child(2){
+flex:1;
+overflow:hidden;
+text-overflow:ellipsis;
+white-space:nowrap;
 }
 
-@keyframes dropIn {
-    from {
-        opacity:0;
-        transform:translateY(-7px);
-    }
-    to {
-        opacity:1;
-        transform:translateY(0);
-    }
+.suggestion-empty{
+padding:18px;
+text-align:center;
+font-size:11px;
+color:#a18bad;
 }
 
-.suggestion-heading {
-    padding:13px 17px 8px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    font-size:9px;
-    font-weight:800;
-    letter-spacing:1.5px;
-    color:#a18bad;
+.filters{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:12px;
+margin-top:22px;
 }
 
-.suggestion-heading button {
-    border:0;
-    background:none;
-    color:#ce80ae;
-    font-size:10px;
-    cursor:pointer;
+.filter{
+padding:11px 20px;
+border:1px solid #ddc8eb;
+border-radius:30px;
+background:rgba(255,255,255,.7);
+color:#886d9d;
+cursor:pointer;
+font-size:10px;
+font-weight:600;
 }
 
-.suggestion-item {
-    display:flex;
-    align-items:center;
-    gap:13px;
-    padding:12px 17px;
-    cursor:pointer;
-    transition:.2s;
-    color:#65477d;
-    font-size:12px;
+.filter.active,.filter:hover{
+background:linear-gradient(120deg,#a77bdb,#e18ebc);
+border-color:transparent;
+color:white;
 }
 
-.suggestion-item:hover,
-.suggestion-item:focus {
-    background:#f7efff;
-    outline:none;
+.message{
+text-align:center;
+padding:30px 10px;
+color:#9b87aa;
+font-size:12px;
 }
 
-.suggestion-icon {
-    width:33px;
-    height:33px;
-    border-radius:50%;
-    display:grid;
-    place-items:center;
-    background:#f2e6ff;
-    color:#9c69c7;
-    flex-shrink:0;
-    font-size:14px;
+.error{color:#c64b75}
+
+.results-header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin:35px 0 20px;
+font-size:12px;
+color:#785c90;
 }
 
-.suggestion-item span:nth-child(2) {
-    flex:1;
-    overflow:hidden;
-    text-overflow:ellipsis;
-    white-space:nowrap;
+.results-grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:22px;
 }
 
-.suggestion-arrow {
-    color:#b18bc8;
+.video-card{
+background:rgba(255,255,255,.88);
+border:1px solid #e6d7ef;
+border-radius:18px;
+overflow:hidden;
+transition:.3s;
+box-shadow:0 8px 25px #9c76ad13;
 }
 
-.suggestion-empty {
-    padding:18px;
-    text-align:center;
-    font-size:11px;
-    color:#a18bad;
+.video-card:hover{
+transform:translateY(-6px);
+border-color:#c29ae0;
 }
 
-.filters {
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:12px;
-    margin-top:22px;
+.thumbnail{
+width:100%;
+aspect-ratio:16/9;
+object-fit:cover;
+display:block;
+cursor:pointer;
 }
 
-.filter {
-    padding:11px 20px;
-    border:1px solid #ddc8eb;
-    border-radius:30px;
-    background:rgba(255,255,255,.7);
-    color:#886d9d;
-    cursor:pointer;
-    font-size:10px;
-    font-weight:600;
-    transition:.3s;
+.video-details{padding:16px}
+
+.video-details h3{
+font-size:12px;
+line-height:1.7;
+height:42px;
+overflow:hidden;
+color:#503967;
 }
 
-.filter.active,
-.filter:hover {
-    background:linear-gradient(120deg,#a77bdb,#e18ebc);
-    border-color:transparent;
-    color:white;
+.video-details p{
+color:#9c88a9;
+font-size:10px;
+margin-top:8px;
+line-height:1.6;
 }
 
-.message {
-    text-align:center;
-    padding:30px 10px;
-    color:#9b87aa;
-    font-size:12px;
+.card-buttons{
+display:flex;
+gap:9px;
+margin-top:16px;
 }
 
-.error {
-    color:#c64b75;
+.small-btn{
+flex:1;
+padding:11px 5px;
+border-radius:25px;
+border:1px solid #d1b4e8;
+background:#f6edff;
+color:#8053a5;
+font-size:10px;
+font-weight:700;
+cursor:pointer;
 }
 
-.results-header {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    margin:35px 0 20px;
-    font-size:12px;
-    color:#785c90;
-}
+.small-btn:hover{background:#a77bdb;color:white}
 
-.results-grid {
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:22px;
-}
-
-.video-card {
-    background:rgba(255,255,255,.88);
-    border:1px solid #e6d7ef;
-    border-radius:18px;
-    overflow:hidden;
-    transition:.3s;
-    box-shadow:0 8px 25px #9c76ad13;
-}
-
-.video-card:hover {
-    transform:translateY(-6px);
-    border-color:#c29ae0;
-    box-shadow:0 15px 35px #a37bb52b;
-}
-
-.thumbnail {
-    width:100%;
-    aspect-ratio:16/9;
-    object-fit:cover;
-    display:block;
-    cursor:pointer;
-}
-
-.video-details {
-    padding:16px;
-}
-
-.video-details h3 {
-    font-size:12px;
-    line-height:1.7;
-    height:42px;
-    overflow:hidden;
-    color:#503967;
-}
-
-.video-details p {
-    color:#9c88a9;
-    font-size:10px;
-    margin-top:8px;
-    line-height:1.6;
-}
-
-.card-buttons {
-    display:flex;
-    gap:9px;
-    margin-top:16px;
-}
-
-.small-btn {
-    flex:1;
-    padding:11px 5px;
-    border-radius:25px;
-    border:1px solid #d1b4e8;
-    background:#f6edff;
-    color:#8053a5;
-    font-size:10px;
-    font-weight:700;
-    cursor:pointer;
-    transition:.3s;
-}
-
-.small-btn:hover {
-    background:#a77bdb;
-    color:white;
-}
-
-.more-btn {
-    display:block;
-    margin:35px auto 0;
-    padding:14px 30px;
-    border:1px solid #d2b8e6;
-    border-radius:30px;
-    background:white;
-    color:#8557a5;
-    cursor:pointer;
+.more-btn{
+display:block;
+margin:35px auto 0;
+padding:14px 30px;
+border:1px solid #d2b8e6;
+border-radius:30px;
+background:white;
+color:#8557a5;
+cursor:pointer;
 }
 
 /* PLAYER */
 
-.music-card {
-    width:min(850px,100%);
-    margin:auto;
-    padding:28px;
-    background:rgba(255,255,255,.82);
-    border:1px solid #dfc9ed;
-    border-radius:27px;
-    box-shadow:0 20px 65px #a37ab624;
-    backdrop-filter:blur(20px);
+.music-card{
+width:min(850px,100%);
+margin:auto;
+padding:28px;
+background:rgba(255,255,255,.82);
+border:1px solid #dfc9ed;
+border-radius:27px;
+box-shadow:0 20px 65px #a37ab624;
+backdrop-filter:blur(20px);
 }
 
-.now-playing {
-    display:flex;
-    gap:20px;
-    align-items:center;
-    margin-bottom:23px;
+.now-playing{
+display:flex;
+gap:20px;
+align-items:center;
+margin-bottom:23px;
 }
 
-.now-playing img {
-    width:115px;
-    height:115px;
-    object-fit:cover;
-    border-radius:17px;
-    background:#eadcf5;
-    box-shadow:0 7px 20px #a77bdb22;
+.now-playing img{
+width:115px;
+height:115px;
+object-fit:cover;
+border-radius:17px;
+background:#eadcf5;
 }
 
-.now-playing h3 {
-    font-family:"Cormorant Garamond",serif;
-    font-size:31px;
-    font-weight:600;
-    color:#63417d;
+.now-playing h3{
+font-family:"Cormorant Garamond",serif;
+font-size:31px;
+color:#63417d;
 }
 
-.now-playing p {
-    font-size:11px;
-    color:#a18eaf;
-    margin-top:8px;
+.now-playing p{
+font-size:11px;
+color:#a18eaf;
+margin-top:8px;
 }
 
-.player-screen {
-    width:100%;
-    aspect-ratio:16/9;
-    min-height:200px;
-    border-radius:18px;
-    overflow:hidden;
-    background:#21152b;
-    box-shadow:0 10px 30px #6d4c8522;
+.player-screen{
+width:100%;
+aspect-ratio:16/9;
+min-height:200px;
+border-radius:18px;
+overflow:hidden;
+background:#21152b;
 }
 
-#youtubePlayer {
-    width:100%;
-    height:100%;
+#youtubePlayer{width:100%;height:100%}
+
+.player-controls{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:20px;
+margin:28px 0;
 }
 
-.player-controls {
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:20px;
-    margin:28px 0;
+.control{
+width:50px;
+height:50px;
+border-radius:50%;
+background:#f5ecff;
+border:1px solid #dbc5ed;
+color:#8056a5;
+font-size:17px;
+cursor:pointer;
 }
 
-.control {
-    width:50px;
-    height:50px;
-    border-radius:50%;
-    background:#f5ecff;
-    border:1px solid #dbc5ed;
-    color:#8056a5;
-    font-size:17px;
-    cursor:pointer;
-    transition:.3s;
+.control.main{
+width:68px;
+height:68px;
+background:linear-gradient(135deg,#c08ee7,#ed9bc5);
+border:0;
+color:white;
+font-size:24px;
 }
 
-.control:hover {
-    background:#b17bd7;
-    color:white;
-    transform:scale(1.08);
-}
-
-.control.main {
-    width:68px;
-    height:68px;
-    background:linear-gradient(135deg,#c08ee7,#ed9bc5);
-    border:0;
-    color:white;
-    font-size:24px;
-    box-shadow:0 8px 25px #b17bd755;
-}
-
-.player-note {
-    text-align:center;
-    color:#9b88a9;
-    font-size:10px;
-    line-height:1.8;
+.player-note{
+text-align:center;
+color:#9b88a9;
+font-size:10px;
+line-height:1.8;
 }
 
 /* VISUALIZER */
 
-.visualizer {
-    height:45px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:4px;
+.visualizer{
+height:45px;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:4px;
 }
 
-.bar {
-    height:7px;
-    width:4px;
-    border-radius:10px;
-    background:linear-gradient(#e8a0cb,#9b79d8);
+.bar{
+height:7px;
+width:4px;
+border-radius:10px;
+background:linear-gradient(#e8a0cb,#9b79d8);
 }
 
-.visualizer.playing .bar {
-    animation:equalizer .7s ease-in-out infinite alternate;
+.visualizer.playing .bar{
+animation:equalizer .7s ease-in-out infinite alternate;
 }
 
-.bar:nth-child(2n) {animation-delay:.2s;}
-.bar:nth-child(3n) {animation-delay:.4s;}
+.bar:nth-child(2n){animation-delay:.2s}
+.bar:nth-child(3n){animation-delay:.4s}
+
+@keyframes equalizer{
+from{height:7px}
+to{height:32px}
+}
 
 /* PLAYLIST AND HISTORY */
 
-.playlist-container {
-    width:min(850px,100%);
-    margin:auto;
+.playlist-container{
+width:min(850px,100%);
+margin:auto;
 }
 
-.playlist-toolbar {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:20px;
-    color:#80658f;
-    font-size:12px;
-    gap:10px;
+.playlist-toolbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+color:#80658f;
+font-size:12px;
+gap:10px;
 }
 
-.playlist-item {
-    display:flex;
-    align-items:center;
-    gap:14px;
-    padding:13px;
-    margin-bottom:12px;
-    border:1px solid #e5d5ed;
-    border-radius:16px;
-    background:rgba(255,255,255,.82);
-    box-shadow:0 5px 20px #9870ad10;
-    transition:.3s;
+.playlist-item{
+display:flex;
+align-items:center;
+gap:14px;
+padding:13px;
+margin-bottom:12px;
+border:1px solid #e5d5ed;
+border-radius:16px;
+background:rgba(255,255,255,.82);
+transition:.3s;
 }
 
-.playlist-item.active {
-    border-color:#b58bda;
-    background:#f2e7ff;
+.playlist-item.active{
+border-color:#b58bda;
+background:#f2e7ff;
 }
 
-.playlist-item img {
-    width:85px;
-    height:58px;
-    border-radius:9px;
-    object-fit:cover;
+.playlist-item img{
+width:85px;
+height:58px;
+border-radius:9px;
+object-fit:cover;
 }
 
-.playlist-text {
-    flex:1;
-    min-width:0;
+.playlist-text{flex:1;min-width:0}
+
+.playlist-text h4{
+font-size:11px;
+line-height:1.5;
+color:#63457a;
 }
 
-.playlist-text h4 {
-    font-size:11px;
-    line-height:1.5;
-    color:#63457a;
+.playlist-text p{
+color:#a08eaa;
+font-size:10px;
+margin-top:5px;
 }
 
-.playlist-text p {
-    color:#a08eaa;
-    font-size:10px;
-    margin-top:5px;
+.playlist-item button{
+padding:10px 13px;
+background:#f5edff;
+color:#8255a4;
+border:1px solid #ddc8ed;
+border-radius:25px;
+cursor:pointer;
+font-size:10px;
+flex-shrink:0;
 }
 
-.playlist-item button {
-    padding:10px 13px;
-    background:#f5edff;
-    color:#8255a4;
-    border:1px solid #ddc8ed;
-    border-radius:25px;
-    cursor:pointer;
-    font-size:10px;
-    transition:.3s;
-    flex-shrink:0;
+.empty{
+padding:45px 10px;
+text-align:center;
+color:#9b88aa;
+font-size:12px;
 }
 
-.playlist-item button:hover {
-    background:#b17bd7;
-    color:white;
+.clear-btn{
+padding:10px 16px;
+background:#fff0f5;
+color:#d16c9b;
+border:1px solid #f0bed5;
+border-radius:25px;
+cursor:pointer;
+font-size:10px;
+font-weight:700;
 }
 
-.empty {
-    padding:45px 10px;
-    text-align:center;
-    color:#9b88aa;
-    font-size:12px;
+.history-section{padding-top:30px!important}
+
+.history-badge{
+display:inline-block;
+margin-left:8px;
+padding:5px 10px;
+background:#f1e6ff;
+color:#9468bc;
+border-radius:20px;
+font-family:Inter,sans-serif;
+font-size:10px;
+vertical-align:middle;
 }
 
-.clear-btn {
-    padding:10px 16px;
-    background:#fff0f5;
-    color:#d16c9b;
-    border:1px solid #f0bed5;
-    border-radius:25px;
-    cursor:pointer;
-    font-size:10px;
-    font-weight:700;
-}
-
-/* HISTORY SECTION */
-
-.history-section {
-    padding-top:30px;
-}
-
-.history-badge {
-    display:inline-block;
-    margin-left:8px;
-    padding:5px 10px;
-    background:#f1e6ff;
-    color:#9468bc;
-    border-radius:20px;
-    font-family:Inter,sans-serif;
-    font-size:10px;
-    vertical-align:middle;
-}
-
-.history-time {
-    font-size:9px !important;
-    color:#b08dbd !important;
+.history-time{
+font-size:9px!important;
+color:#b08dbd!important;
 }
 
 /* FOOTER */
 
-footer {
-    text-align:center;
-    padding:45px 15px;
-    border-top:1px solid #e6d4ee;
-    background:rgba(255,255,255,.45);
-    color:#9b87a7;
-    font-size:10px;
-    line-height:2.3;
-    letter-spacing:2px;
+#musicPage footer{
+text-align:center;
+padding:45px 15px;
+border-top:1px solid #e6d4ee;
+background:rgba(255,255,255,.45);
+color:#9b87a7;
+font-size:10px;
+line-height:2.3;
+letter-spacing:2px;
 }
 
-footer span {
-    color:#e28bb7;
+@keyframes shine{
+to{background-position:250% center}
 }
 
-/* ANIMATIONS */
-
-@keyframes shine {
-    to {background-position:250% center;}
+@keyframes photoGlow{
+from{box-shadow:0 0 20px #b48ce766;transform:scale(1)}
+to{box-shadow:0 0 40px #ed9bcbaa;transform:scale(1.035)}
 }
 
-@keyframes equalizer {
-    from {height:7px;}
-    to {height:32px;}
+/* RESPONSIVE */
+
+@media(max-width:950px){
+.results-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#mainNav{gap:12px}
 }
 
-@keyframes photoGlow {
-    from {
-        box-shadow:0 0 20px #b48ce766;
-        transform:scale(1);
-    }
-    to {
-        box-shadow:0 0 40px #ed9bcbaa;
-        transform:scale(1.035);
-    }
+@media(max-width:700px){
+
+#musicPage header{padding:12px 5%;min-height:68px}
+.logo{font-size:18px;letter-spacing:3px}
+.menu-toggle{display:block}
+.header-right{gap:8px}
+.header-status{display:none}
+
+.welcome-user{
+padding:8px 10px;
+font-size:10px;
 }
 
-/* TABLET */
-
-@media(max-width:900px) {
-    .results-grid {
-        grid-template-columns:repeat(2,minmax(0,1fr));
-    }
-
-    nav {gap:13px;}
-    nav a {font-size:9px;}
-    .header-status {display:none;}
+#mainNav{
+display:none;
+position:absolute;
+top:68px;
+left:0;
+width:100%;
+padding:15px 20px;
+background:rgba(255,255,255,.98);
+border-bottom:1px solid #e5d4ee;
+flex-direction:column;
+align-items:stretch;
+gap:0;
 }
 
-/* MOBILE */
+#mainNav.open{display:flex}
 
-@media(max-width:650px) {
-    body {
-        background:
-            radial-gradient(ellipse at 15% 5%,#ffdce9 0%,transparent 43%),
-            radial-gradient(ellipse at 90% 28%,#dfd0ff 0%,transparent 42%),
-            radial-gradient(ellipse at 50% 80%,#ffeadf 0%,transparent 45%),
-            linear-gradient(160deg,#fff9ff,#f3eaff,#fff3f0);
-        background-attachment:scroll;
-    }
-
-    header {
-        padding:12px 5%;
-        min-height:68px;
-    }
-
-    .logo {
-        font-size:19px;
-        letter-spacing:3px;
-    }
-
-    .menu-toggle {display:block;}
-    .header-right {gap:12px;}
-
-    nav {
-        display:none;
-        position:absolute;
-        top:68px;
-        left:0;
-        width:100%;
-        padding:15px 20px;
-        background:rgba(255,255,255,.98);
-        border-bottom:1px solid #e5d4ee;
-        flex-direction:column;
-        align-items:stretch;
-        gap:0;
-        box-shadow:0 15px 25px #805b9515;
-    }
-
-    nav.open {display:flex;}
-
-    nav a {
-        display:block;
-        padding:16px 10px;
-        border-bottom:1px solid #eee2f3;
-        font-size:11px;
-    }
-
-    nav a::after {display:none;}
-
-    .hero {
-        min-height:76vh;
-        padding:65px 15px;
-    }
-
-    .eyebrow {
-        font-size:9px;
-        letter-spacing:3px;
-    }
-
-    .profile-photo {
-        width:155px;
-        height:155px;
-        margin-bottom:30px;
-    }
-
-    .hero h1 {
-        font-size:clamp(48px,12vw,75px);
-        letter-spacing:3px;
-    }
-
-    .hero-subtitle {font-size:23px;}
-
-    .hero p {
-        font-size:8px;
-        letter-spacing:2px;
-    }
-
-    .hero-btn {
-        padding:15px 27px;
-        font-size:10px;
-    }
-
-    section {padding:60px 14px;}
-
-    .section-title {font-size:39px;}
-
-    .section-subtitle {
-        font-size:9px;
-        letter-spacing:2px;
-    }
-
-    .search-box {
-        border-radius:17px;
-        padding:6px;
-        gap:5px;
-    }
-
-    .search-box input {
-        font-size:11px;
-        padding:12px 9px;
-    }
-
-    .search-box button {
-        padding:12px 13px;
-        font-size:9px;
-    }
-
-    .suggestions {
-        border-radius:15px;
-        max-height:300px;
-    }
-
-    .results-grid {
-        grid-template-columns:1fr;
-        gap:17px;
-    }
-
-    .video-details h3 {font-size:13px;}
-
-    .music-card {
-        padding:14px;
-        border-radius:19px;
-    }
-
-    .now-playing {gap:13px;}
-
-    .now-playing img {
-        width:82px;
-        height:82px;
-    }
-
-    .now-playing h3 {font-size:23px;}
-    .now-playing p {font-size:10px;}
-
-    .player-screen {
-        min-height:190px;
-        border-radius:12px;
-    }
-
-    .player-controls {gap:13px;}
-
-    .control {
-        width:44px;
-        height:44px;
-    }
-
-    .control.main {
-        width:60px;
-        height:60px;
-    }
-
-    .playlist-item {
-        gap:9px;
-        padding:10px;
-    }
-
-    .playlist-item img {
-        width:60px;
-        height:48px;
-    }
-
-    .playlist-text h4 {font-size:10px;}
-
-    .playlist-item button {padding:9px;}
-
-    .playlist-toolbar {font-size:10px;}
-
-    .clear-btn {
-        padding:9px 11px;
-        font-size:9px;
-    }
-
-    .music-note {font-size:22px;}
-
-    footer {
-        padding:35px 12px;
-        font-size:9px;
-        letter-spacing:1px;
-    }
+#mainNav a{
+display:block;
+padding:15px 10px;
+border-bottom:1px solid #eee2f3;
+font-size:11px;
 }
 
-@media(max-width:360px) {
-    .logo {font-size:16px;}
-    .hero h1 {font-size:45px;}
-
-    .search-box button {padding:11px 9px;}
-
-    .player-screen {min-height:160px;}
-
-    .playlist-item {gap:6px;}
-    .playlist-item button {padding:8px;}
+.logout-btn{padding:9px 11px;font-size:9px}
+.hero{min-height:76vh;padding:65px 15px}
+.eyebrow{font-size:9px;letter-spacing:3px}
+.profile-photo{width:155px;height:155px}
+.hero h1{font-size:clamp(48px,12vw,75px);letter-spacing:3px}
+.hero-subtitle{font-size:23px}
+.hero p{font-size:8px;letter-spacing:2px}
+#musicPage section{padding:60px 14px}
+.section-title{font-size:39px}
+.section-subtitle{font-size:9px;letter-spacing:2px}
+.search-box{border-radius:17px;padding:6px;gap:5px}
+.search-box input{font-size:11px;padding:12px 9px}
+.search-box button{padding:12px 13px;font-size:9px}
+.results-grid{grid-template-columns:1fr;gap:17px}
+.music-card{padding:14px;border-radius:19px}
+.now-playing{gap:13px}
+.now-playing img{width:82px;height:82px}
+.now-playing h3{font-size:23px}
+.player-screen{min-height:190px;border-radius:12px}
+.player-controls{gap:13px}
+.control{width:44px;height:44px}
+.control.main{width:60px;height:60px}
+.playlist-item{gap:9px;padding:10px}
+.playlist-item img{width:60px;height:48px}
+.playlist-text h4{font-size:10px}
+.playlist-item button{padding:9px}
+#musicPage footer{padding:35px 12px;font-size:9px;letter-spacing:1px}
 }
 
-@media(prefers-reduced-motion:reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration:.01ms !important;
-        animation-iteration-count:1 !important;
-        scroll-behavior:auto !important;
-    }
+@media(max-width:420px){
+.login-card{padding:28px 20px}
+.login-card h1{font-size:25px}
+.welcome-user{gap:4px;padding:7px 8px;font-size:9px}
+}
+
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{
+animation-duration:.01ms!important;
+animation-iteration-count:1!important;
+scroll-behavior:auto!important;
+}
 }
 </style>
 </head>
 
 <body>
 
+<!-- LOGIN PAGE -->
+
+<div id="loginPage">
+
+<div class="login-background">
+<div class="orb one"></div>
+<div class="orb two"></div>
+<div class="orb three"></div>
+</div>
+
+<div id="loginParticles"></div>
+<div id="loginMusic"></div>
+
+<main class="login-card">
+
+<div class="login-logo">𝄞</div>
+
+<h1>GEET</h1>
+<p class="login-subtitle">YOUR PERSONAL MUSIC UNIVERSE</p>
+
+<!-- REGISTRATION FORM -->
+
+<form id="registerForm">
+
+<h2 class="form-heading">Create Account</h2>
+<p class="form-description">Join the GEET Music Universe</p>
+
+<div class="login-field">
+<label for="registerName">FULL NAME</label>
+<div class="login-input-wrap">
+<span class="symbol">♙</span>
+<input
+type="text"
+id="registerName"
+placeholder="Enter your full name"
+maxlength="60"
+autocomplete="name"
+required>
+</div>
+</div>
+
+<div class="login-field">
+<label for="registerPhone">MOBILE NUMBER</label>
+<div class="login-input-wrap">
+<span class="phone-prefix">+91</span>
+<input
+type="tel"
+id="registerPhone"
+placeholder="Enter 10-digit number"
+inputmode="numeric"
+maxlength="10"
+pattern="[6-9][0-9]{9}"
+autocomplete="tel-national"
+required>
+</div>
+</div>
+
+<div class="login-field">
+<label for="registerPassword">CREATE PASSWORD</label>
+<div class="login-input-wrap">
+<span class="symbol">⌑</span>
+<input
+type="password"
+id="registerPassword"
+placeholder="Create a password"
+minlength="6"
+autocomplete="new-password"
+required>
+<button type="button" class="eye" data-toggle="registerPassword">◎</button>
+</div>
+</div>
+
+<div class="login-field">
+<label for="confirmPassword">CONFIRM PASSWORD</label>
+<div class="login-input-wrap">
+<span class="symbol">⌑</span>
+<input
+type="password"
+id="confirmPassword"
+placeholder="Confirm your password"
+minlength="6"
+autocomplete="new-password"
+required>
+<button type="button" class="eye" data-toggle="confirmPassword">◎</button>
+</div>
+</div>
+
+<button class="login-btn" type="submit" id="registerBtn">
+CREATE ACCOUNT ✦
+</button>
+
+</form>
+
+<!-- LOGIN FORM -->
+
+<form id="loginForm" style="display:none">
+
+<h2 class="form-heading">Welcome Back</h2>
+<p class="form-description">Login to your music universe</p>
+
+<div class="login-field">
+<label for="loginPhone">MOBILE NUMBER</label>
+<div class="login-input-wrap">
+<span class="phone-prefix">+91</span>
+<input
+type="tel"
+id="loginPhone"
+placeholder="Enter registered number"
+inputmode="numeric"
+maxlength="10"
+pattern="[6-9][0-9]{9}"
+autocomplete="tel-national"
+required>
+</div>
+</div>
+
+<div class="login-field">
+<label for="loginPassword">PASSWORD</label>
+<div class="login-input-wrap">
+<span class="symbol">⌑</span>
+<input
+type="password"
+id="loginPassword"
+placeholder="Enter your password"
+autocomplete="current-password"
+required>
+<button type="button" class="eye" data-toggle="loginPassword">◎</button>
+</div>
+</div>
+
+<div class="login-options">
+<label class="remember">
+<input type="checkbox" id="remember">
+Remember me
+</label>
+
+<a href="#" id="forgot">Forgot password?</a>
+</div>
+
+<button class="login-btn" type="submit" id="loginBtn">
+ENTER GEET ♫
+</button>
+
+</form>
+
+<p id="loginMessage" role="status" aria-live="polite"></p>
+
+<div class="divider">OR</div>
+
+<button class="secondary-btn" id="guestBtn">
+◈ Continue as Demo Guest
+</button>
+
+<p class="switch-text" id="switchRegister">
+Already have an account?
+<button type="button" id="showLogin">LOGIN HERE</button>
+</p>
+
+<p class="switch-text" id="switchLogin" style="display:none">
+New to GEET?
+<button type="button" id="showRegister">CREATE ACCOUNT</button>
+</p>
+
+<p class="login-footer">Welcome to GEET Music Universe.</p>
+
+<div class="login-status">
+<span class="status-dot"></span>
+MUSIC SYSTEM ONLINE
+</div>
+
+</main>
+</div>
+
+<!-- MUSIC WEBSITE -->
+
+<div id="musicPage">
+
 <div id="musicBackground" aria-hidden="true"></div>
 <canvas id="stars"></canvas>
 
-<!-- HEADER -->
-
 <header>
-    <div class="logo">Sugat<span>.</span>@</div>
 
-    <div class="header-right">
-        <nav id="mainNav">
-            <a href="#home">HOME</a>
-            <a href="#search">DISCOVER</a>
-            <a href="#player">PLAYER</a>
-            <a href="#playlist">PLAYLIST</a>
-            <a href="#history">HISTORY</a>
-        </nav>
+<div class="logo">♫ Sugat<span></span>✓</div>
 
-        <div class="header-status">● MUSIC ONLINE</div>
+<div class="header-right">
 
-        <button class="menu-toggle"
-                id="menuToggle"
-                aria-label="Toggle navigation"
-                aria-expanded="false"
-                onclick="toggleMenu()">☰</button>
-    </div>
+<nav id="mainNav">
+<a href="#home">HOME</a>
+<a href="#search">DISCOVER</a>
+<a href="#player">PLAYER</a>
+<a href="#playlist">PLAYLIST</a>
+<a href="#history">HISTORY</a>
+</nav>
+
+<div class="header-status">● MUSIC ONLINE</div>
+
+<!-- PERSONALIZED USER GREETING -->
+
+<div class="welcome-user" id="welcomeUser">
+<span class="wave">👋</span>
+<span>Hi, <strong id="welcomeName">User</strong>!</span>
+</div>
+
+<button class="logout-btn" id="logoutBtn">LOGOUT ↗</button>
+
+<button class="menu-toggle" id="menuToggle"
+aria-label="Toggle navigation"
+aria-expanded="false">☰</button>
+
+</div>
 </header>
 
 <main>
@@ -1144,26 +1418,22 @@ footer span {
 
 <section class="hero" id="home">
 
-    <div class="eyebrow">
-        WELCOME TO YOUR MUSIC UNIVERSE
-    </div>
+<div class="eyebrow">WELCOME TO YOUR MUSIC UNIVERSE</div>
 
-    <div class="profile-photo">
-        <img src="sugat.jpg" alt="Profile Photo">
-    </div>
+<div class="profile-photo">
+<img src="sugat.jpg" alt="Profile Photo">
+</div>
 
-    <h1>Listen Geet</h1>
+<h1>Listen Geet</h1>
 
-    <div class="hero-subtitle">
-        Every song. Every emotion.
-    </div>
+<div class="hero-subtitle">Every song. Every emotion.</div>
 
-    <p>SEARCH · DISCOVER · LISTEN · REPEAT</p>
+<p>SEARCH · DISCOVER · LISTEN · REPEAT</p>
 
-    <button class="hero-btn"
-        onclick="document.getElementById('search').scrollIntoView({behavior:'smooth'})">
-        EXPLORE GEET ↓
-    </button>
+<button class="hero-btn"
+onclick="document.getElementById('search').scrollIntoView({behavior:'smooth'})">
+EXPLORE GEET ↓
+</button>
 
 </section>
 
@@ -1171,1822 +1441,1752 @@ footer span {
 
 <section id="search">
 
-    <h2 class="section-title">Discover Geet</h2>
+<h2 class="section-title">Discover Geet</h2>
+<p class="section-subtitle">FIND YOUR FAVOURITE SONGS AND ARTISTS</p>
 
-    <p class="section-subtitle">
-        FIND YOUR FAVOURITE SONGS AND ARTISTS
-    </p>
+<div class="search-container">
 
-    <div class="search-container">
+<div class="suggestion-wrapper">
 
-        <div class="suggestion-wrapper">
+<div class="search-box">
 
-            <div class="search-box">
+<input
+type="search"
+id="searchInput"
+placeholder="Search any song, artist or music video..."
+autocomplete="off"
+aria-label="Search music">
 
-                <input type="search"
-                    id="searchInput"
-                    placeholder="Search any song, artist or music video..."
-                    autocomplete="off"
-                    aria-label="Search music"
-                    aria-controls="suggestions"
-                    aria-expanded="false">
+<button id="searchBtn">SEARCH ↗</button>
 
-                <button id="searchBtn" onclick="searchMusic()">
-                    SEARCH ↗
-                </button>
+</div>
 
-            </div>
+<div class="suggestions" id="suggestions"></div>
 
-            <!-- LIVE SEARCH SUGGESTIONS -->
+</div>
 
-            <div class="suggestions" id="suggestions"></div>
+<div class="filters">
+<button class="filter active" data-order="relevance">For You</button>
+<button class="filter" data-order="viewCount">Popular</button>
+<button class="filter" data-order="date">Latest</button>
+</div>
 
-        </div>
+<div id="status" class="message">
+Search your favourite song to get started.
+</div>
 
-        <div class="filters">
+<div class="results-header">
+<span id="resultTitle">Music Discovery</span>
+<span id="resultCount"></span>
+</div>
 
-            <button class="filter active" data-order="relevance">
-                For You
-            </button>
+<div class="results-grid" id="results"></div>
 
-            <button class="filter" data-order="viewCount">
-                Popular
-            </button>
+<button id="moreBtn" class="more-btn" style="display:none">
+LOAD MORE MUSIC ↓
+</button>
 
-            <button class="filter" data-order="date">
-                Latest
-            </button>
-
-        </div>
-
-        <div id="status" class="message">
-            Search your favourite song to get started.
-        </div>
-
-        <div class="results-header">
-            <span id="resultTitle">Music Discovery</span>
-            <span id="resultCount"></span>
-        </div>
-
-        <div class="results-grid" id="results"></div>
-
-        <button id="moreBtn"
-            class="more-btn"
-            style="display:none"
-            onclick="loadMore()">
-            LOAD MORE MUSIC ↓
-        </button>
-
-    </div>
-
+</div>
 </section>
 
 <!-- PLAYER -->
 
 <section id="player">
 
-    <h2 class="section-title">Music Player</h2>
+<h2 class="section-title">Music Player</h2>
+<p class="section-subtitle">YOUR GEET. YOUR MOMENT.</p>
 
-    <p class="section-subtitle">
-        YOUR GEET. YOUR MOMENT.
-    </p>
+<div class="music-card">
 
-    <div class="music-card">
+<div class="now-playing">
 
-        <div class="now-playing">
+<img id="currentThumbnail"
+src="https://placehold.co/300x300/e9dafa/76539b?text=GEET"
+alt="Current song thumbnail">
 
-            <img id="currentThumbnail"
-                src="https://placehold.co/300x300/e9dafa/76539b?text=GEET"
-                alt="Current song thumbnail">
+<div>
+<h3 id="currentTitle">Welcome to music world</h3>
+<p id="currentChannel">Select a song to start playing</p>
+</div>
 
-            <div>
-                <h3 id="currentTitle">Welcome to music world</h3>
-                <p id="currentChannel">Select a song to start playing</p>
-            </div>
+</div>
 
-        </div>
+<div class="player-screen">
+<div id="youtubePlayer"></div>
+</div>
 
-        <div class="player-screen">
-            <div id="youtubePlayer"></div>
-        </div>
+<div class="visualizer" id="visualizer"></div>
 
-        <div class="visualizer" id="visualizer"></div>
+<div class="player-controls">
 
-        <div class="player-controls">
+<button class="control" id="previousBtn" title="Previous song">|◀</button>
+<button class="control main" id="playBtn" title="Play or pause">▶</button>
+<button class="control" id="nextBtn" title="Next song">▶|</button>
 
-            <button class="control"
-                onclick="previousSong()"
-                title="Previous song">|◀</button>
+</div>
 
-            <button class="control main"
-                id="playBtn"
-                onclick="togglePlay()"
-                title="Play or pause">▶</button>
+<div class="player-note">
+Created and Designed by Sugat Bramhane.<br>
+Playback and availability are subject to YouTube.
+</div>
 
-            <button class="control"
-                onclick="nextSong()"
-                title="Next song">▶|</button>
-
-        </div>
-
-        <div class="player-note">
-            Created and Design by [Sugat Bramhane].<br>
-            Playback, advertisements and availability 
-        </div>
-
-    </div>
-
+</div>
 </section>
 
 <!-- PLAYLIST -->
 
 <section id="playlist">
 
-    <h2 class="section-title">My Playlist</h2>
+<h2 class="section-title">My Playlist</h2>
+<p class="section-subtitle">YOUR PERSONAL MUSIC COLLECTION</p>
 
-    <p class="section-subtitle">
-        YOUR PERSONAL MUSIC COLLECTION
-    </p>
+<div class="playlist-container">
 
-    <div class="playlist-container">
+<div class="playlist-toolbar">
+<span id="playlistCount">0 songs saved</span>
+<button class="clear-btn" id="clearPlaylistBtn">CLEAR PLAYLIST</button>
+</div>
 
-        <div class="playlist-toolbar">
+<div id="playlistItems"></div>
 
-            <span id="playlistCount">0 songs saved</span>
-
-            <button class="clear-btn" onclick="clearPlaylist()">
-                CLEAR PLAYLIST
-            </button>
-
-        </div>
-
-        <div id="playlistItems"></div>
-
-    </div>
-
+</div>
 </section>
 
-<!-- WATCH HISTORY -->
+<!-- HISTORY -->
 
 <section id="history" class="history-section">
 
-    <h2 class="section-title">
-        Recently Played
-        <span class="history-badge">HISTORY</span>
-    </h2>
+<h2 class="section-title">
+Recently Played
+<span class="history-badge">HISTORY</span>
+</h2>
 
-    <p class="section-subtitle">
-        YOUR RECENTLY WATCHED MUSIC VIDEOS
-    </p>
+<p class="section-subtitle">YOUR RECENTLY WATCHED MUSIC VIDEOS</p>
 
-    <div class="playlist-container">
+<div class="playlist-container">
 
-        <div class="playlist-toolbar">
+<div class="playlist-toolbar">
+<span id="historyCount">0 videos watched</span>
+<button class="clear-btn" id="clearHistoryBtn">CLEAR HISTORY</button>
+</div>
 
-            <span id="historyCount">0 videos watched</span>
+<div id="historyItems"></div>
 
-            <button class="clear-btn" onclick="clearHistory()">
-                CLEAR HISTORY
-            </button>
-
-        </div>
-
-        <div id="historyItems"></div>
-
-    </div>
-
+</div>
 </section>
 
 </main>
 
-<!-- FOOTER -->
-
 <footer>
-
-    <div>GEET — YOUR PERSONAL MUSIC UNIVERSE</div>
-    <div>Unofficial music discovery interface.</div>
-    <div>Enjoy Your Music With Listening & Watching!</div>
-    <div>Thanks for using GEET!</div>
-
+<div>GEET — YOUR PERSONAL MUSIC UNIVERSE</div>
+<div>Unofficial music discovery interface.</div>
+<div>Enjoy Your Music With Listening & Watching!</div>
+<div>Thanks for using GEET!</div>
+<div>© <span id="year"></span> Sugat Bramhane</div>
 </footer>
 
-<!-- YOUTUBE API -->
+</div>
 
 <script src="https://www.youtube.com/iframe_api"></script>
-<script src="server.js"></script>
 
 <script>
 
-// ==========================================
-// 1. YOUTUBE API CONFIGURATION
-// ==========================================
+/* =================================
+   1. AUTHENTICATION SYSTEM
+================================= */
 
-// Replace with your own restricted YouTube Data API key.
-// Do not publish an unrestricted API key in frontend code.
+const ACCOUNT_KEY = "geet_accounts";
+const LOGIN_KEY = "geet_logged_in";
+const USER_KEY = "geet_user";
 
-const API_KEY = "AIzaSyCfzspSQbkNdQG7OvGEEJ5im64Vt170OCg";
+const loginPage = document.getElementById("loginPage");
+const musicPage = document.getElementById("musicPage");
 
-const API_URL ="https://www.googleapis.com/youtube/v3/search";
+const registerForm = document.getElementById("registerForm");
+const loginForm = document.getElementById("loginForm");
+const loginMessage = document.getElementById("loginMessage");
 
-const MAX_RESULTS = 15;
-const REGION = "IN";
+function showMessage(message,color="#ff72d2"){
+loginMessage.textContent=message;
+loginMessage.style.color=color;
+}
 
+function getAccounts(){
 
-// ==========================================
-// 2. APPLICATION STATE
-// ==========================================
-
-let player = null;
-let playerReady = false;
-let currentVideo = null;
-
-let searchResults = [];
-let nextPageToken = "";
-
-let selectedOrder = "relevance";
-
-let playlist = loadStorage("musicPlaylist");
-let watchHistory = loadStorage("musicWatchHistory");
-let searchHistory = loadStorage("musicSearchHistory");
-
-let currentPlaylistIndex = -1;
-
-let isPlaying = false;
-let isSearching = false;
-
-let suggestionTimer = null;
-let historyRenderTimer = null;
-
-
-// ==========================================
-// 3. DOM REFERENCES
-// ==========================================
-
-const $ = id => document.getElementById(id);
-
-const searchInput = $("searchInput");
-const resultsContainer = $("results");
-const statusBox = $("status");
-const moreBtn = $("moreBtn");
-const suggestionsBox = $("suggestions");
-
-
-// ==========================================
-// 4. SAFE LOCAL STORAGE
-// ==========================================
-
-function loadStorage(key) {
-
-    try {
-
-        const saved = localStorage.getItem(key);
-        const parsed = saved ? JSON.parse(saved) : [];
-
-        return Array.isArray(parsed) ? parsed : [];
-
-    } catch(error) {
-
-        console.error("Storage read error:",error);
-        return [];
-
-    }
+try{
+const data=JSON.parse(localStorage.getItem(ACCOUNT_KEY)||"[]");
+return Array.isArray(data)?data:[];
+}catch(error){
+return [];
+}
 
 }
 
-function saveStorage(key,data) {
+function saveAccounts(accounts){
 
-    try {
-
-        localStorage.setItem(key,JSON.stringify(data));
-        return true;
-
-    } catch(error) {
-
-        console.error("Storage save error:",error);
-
-        alert("Unable to save data. Browser storage may be full.");
-
-        return false;
-
-    }
+try{
+localStorage.setItem(ACCOUNT_KEY,JSON.stringify(accounts));
+return true;
+}catch(error){
+showMessage("Unable to save account in browser storage.","#ff7373");
+return false;
+}
 
 }
 
+function validPhone(phone){
+return /^[6-9][0-9]{9}$/.test(phone);
+}
 
-// ==========================================
-// 5. MOBILE NAVIGATION
-// ==========================================
+/* SWITCH LOGIN AND REGISTER */
 
-function toggleMenu() {
+function switchMode(mode){
 
-    const nav = $("mainNav");
-    const button = $("menuToggle");
+loginMessage.textContent="";
 
-    const opened = nav.classList.toggle("open");
+if(mode==="login"){
 
-    button.textContent = opened ? "✕" : "☰";
+registerForm.style.display="none";
+loginForm.style.display="block";
 
-    button.setAttribute(
-        "aria-expanded",
-        String(opened)
-    );
+document.getElementById("switchRegister").style.display="none";
+document.getElementById("switchLogin").style.display="block";
+
+}else{
+
+registerForm.style.display="block";
+loginForm.style.display="none";
+
+document.getElementById("switchRegister").style.display="block";
+document.getElementById("switchLogin").style.display="none";
 
 }
 
-document.querySelectorAll("#mainNav a").forEach(link => {
+}
 
-    link.addEventListener("click",() => {
+document.getElementById("showLogin").addEventListener("click",()=>{
+switchMode("login");
+});
 
-        $("mainNav").classList.remove("open");
+document.getElementById("showRegister").addEventListener("click",()=>{
+switchMode("register");
+});
 
-        $("menuToggle").textContent = "☰";
+/* PASSWORD VISIBILITY */
 
-        $("menuToggle").setAttribute(
-            "aria-expanded",
-            "false"
-        );
+document.querySelectorAll("[data-toggle]").forEach(button=>{
 
-    });
+button.addEventListener("click",()=>{
+
+const input=document.getElementById(button.dataset.toggle);
+const visible=input.type==="password";
+
+input.type=visible?"text":"password";
+button.textContent=visible?"◉":"◎";
 
 });
 
+});
 
-// ==========================================
-// 6. SEARCH HISTORY
-// ==========================================
+/* MOBILE INPUT VALIDATION */
 
-function saveSearchHistory(query) {
+["registerPhone","loginPhone"].forEach(id=>{
 
-    query = query.trim();
+document.getElementById(id).addEventListener("input",event=>{
 
-    if(!query) return;
-
-    searchHistory = searchHistory.filter(
-        item => item.toLowerCase() !== query.toLowerCase()
-    );
-
-    searchHistory.unshift(query);
-
-    // Keep the latest 15 searches.
-
-    searchHistory = searchHistory.slice(0,15);
-
-    saveStorage("musicSearchHistory",searchHistory);
-
-}
-
-function removeSearchHistory(query) {
-
-    searchHistory = searchHistory.filter(
-        item => item !== query
-    );
-
-    saveStorage("musicSearchHistory",searchHistory);
-
-    showSuggestions(searchInput.value);
-
-}
-
-function clearSearchHistory() {
-
-    if(!searchHistory.length) return;
-
-    if(!confirm("Clear all recent searches?")) return;
-
-    searchHistory = [];
-
-    saveStorage("musicSearchHistory",searchHistory);
-
-    showSuggestions(searchInput.value);
-
-}
-
-
-// ==========================================
-// 7. LIVE SEARCH SUGGESTIONS
-// ==========================================
-
-// These suggestions are local examples.
-// Recent searches are added automatically.
-
-const popularSuggestions = [
-
-    "Arijit Singh",
-    "Shreya Ghoshal",
-    "Hindi romantic songs",
-    "Bollywood hits",
-    "Latest Bollywood songs",
-    "Lofi songs",
-    "English pop songs",
-    "Punjabi songs",
-    "Atif Aslam",
-    "Taylor Swift",
-    "Arijit Singh new songs",
-    "A.R. Rahman",
-    "KK songs",
-    "Sonu Nigam"
-
-];
-
-
-function getSuggestions(query) {
-
-    const normalized = query.toLowerCase().trim();
-
-    let suggestions = [];
-
-    // Previously searched queries first.
-
-    searchHistory.forEach(item => {
-
-        if(
-            item.toLowerCase().includes(normalized) &&
-            !suggestions.some(
-                s => s.toLowerCase() === item.toLowerCase()
-            )
-        ) {
-
-            suggestions.push(item);
-
-        }
-
-    });
-
-    // Add matching popular suggestions.
-
-    popularSuggestions.forEach(item => {
-
-        if(
-            item.toLowerCase().includes(normalized) &&
-            !suggestions.some(
-                s => s.toLowerCase() === item.toLowerCase()
-            )
-        ) {
-
-            suggestions.push(item);
-
-        }
-
-    });
-
-    return suggestions.slice(0,8);
-
-}
-
-
-function showSuggestions(query = "") {
-
-    const cleanQuery = query.trim();
-
-    if(!cleanQuery) {
-
-        const recent = searchHistory.slice(0,6);
-
-        if(!recent.length) {
-
-            suggestionsBox.classList.remove("show");
-
-            searchInput.setAttribute("aria-expanded","false");
-
-            return;
-
-        }
-
-        renderSuggestionList(
-            recent,
-            "RECENT SEARCHES",
-            true
-        );
-
-        return;
-
-    }
-
-    const suggestions = getSuggestions(cleanQuery);
-
-    if(!suggestions.length) {
-
-        suggestionsBox.innerHTML = `
-            <div class="suggestion-empty">
-                No suggestions found. Press SEARCH to discover music.
-            </div>
-        `;
-
-        suggestionsBox.classList.add("show");
-
-        searchInput.setAttribute("aria-expanded","true");
-
-        return;
-
-    }
-
-    renderSuggestionList(
-        suggestions,
-        "SUGGESTED MUSIC",
-        false
-    );
-
-}
-
-
-function renderSuggestionList(items,heading,isRecent) {
-
-    suggestionsBox.innerHTML = "";
-
-    const header = document.createElement("div");
-
-    header.className = "suggestion-heading";
-
-    const title = document.createElement("span");
-
-    title.textContent = heading;
-
-    header.appendChild(title);
-
-    if(isRecent) {
-
-        const clear = document.createElement("button");
-
-        clear.textContent = "CLEAR";
-
-        clear.onclick = event => {
-
-            event.stopPropagation();
-
-            clearSearchHistory();
-
-        };
-
-        header.appendChild(clear);
-
-    }
-
-    suggestionsBox.appendChild(header);
-
-    items.forEach(item => {
-
-        const row = document.createElement("div");
-
-        row.className = "suggestion-item";
-
-        row.tabIndex = 0;
-
-        const icon = document.createElement("span");
-
-        icon.className = "suggestion-icon";
-
-        icon.textContent = isRecent ? "◷" : "♫";
-
-        const text = document.createElement("span");
-
-        text.textContent = item;
-
-        const arrow = document.createElement("span");
-
-        arrow.className = "suggestion-arrow";
-
-        arrow.textContent = "↗";
-
-        row.append(icon,text,arrow);
-
-        row.addEventListener("click",() => {
-
-            selectSuggestion(item);
-
-        });
-
-        row.addEventListener("keydown",event => {
-
-            if(event.key === "Enter") {
-
-                selectSuggestion(item);
-
-            }
-
-        });
-
-        suggestionsBox.appendChild(row);
-
-    });
-
-    suggestionsBox.classList.add("show");
-
-    searchInput.setAttribute("aria-expanded","true");
-
-}
-
-
-function selectSuggestion(query) {
-
-    searchInput.value = query;
-
-    hideSuggestions();
-
-    searchMusic();
-
-}
-
-
-function hideSuggestions() {
-
-    suggestionsBox.classList.remove("show");
-
-    searchInput.setAttribute("aria-expanded","false");
-
-}
-
-
-// Listen while typing.
-
-searchInput.addEventListener("input",() => {
-
-    clearTimeout(suggestionTimer);
-
-    suggestionTimer = setTimeout(() => {
-
-        showSuggestions(searchInput.value);
-
-    },120);
+event.target.value=event.target.value.replace(/\D/g,"").slice(0,10);
 
 });
 
+});
 
-// Show recent searches when the input is focused.
+/* =================================
+   2. CREATE ACCOUNT
+================================= */
 
-searchInput.addEventListener("focus",() => {
+registerForm.addEventListener("submit",event=>{
 
-    showSuggestions(searchInput.value);
+event.preventDefault();
+
+const name=document.getElementById("registerName").value.trim();
+const phone=document.getElementById("registerPhone").value.trim();
+
+const password=document.getElementById("registerPassword").value;
+const confirmPassword=document.getElementById("confirmPassword").value;
+
+if(name.length<2){
+showMessage("Please enter your full name.","#ff7373");
+return;
+}
+
+if(!validPhone(phone)){
+showMessage("Enter a valid 10-digit Indian mobile number.","#ff7373");
+return;
+}
+
+if(password.length<6){
+showMessage("Password must contain at least 6 characters.","#ff7373");
+return;
+}
+
+if(password!==confirmPassword){
+showMessage("Passwords do not match.","#ff7373");
+return;
+}
+
+const accounts=getAccounts();
+
+const exists=accounts.some(account=>account.phone===phone);
+
+if(exists){
+showMessage("This mobile number is already registered. Please login.","#ff7373");
+return;
+}
+
+/*
+DEMO ONLY:
+This prototype stores account details locally.
+Use a secure backend and password hashing for production.
+*/
+
+accounts.push({
+name:name,
+phone:phone,
+password:password,
+createdAt:new Date().toISOString()
+});
+
+if(!saveAccounts(accounts))return;
+
+showMessage("Welcome "+name+"! Account created successfully.","#3cffae");
+
+registerForm.reset();
+
+document.getElementById("loginPhone").value=phone;
+
+setTimeout(()=>{
+switchMode("login");
+},1200);
 
 });
 
+/* =================================
+   3. LOGIN
+================================= */
 
-// Close suggestions when clicking outside.
+loginForm.addEventListener("submit",event=>{
 
-document.addEventListener("click",event => {
+event.preventDefault();
 
-    if(
-        !event.target.closest(".suggestion-wrapper")
-    ) {
+const phone=document.getElementById("loginPhone").value.trim();
+const password=document.getElementById("loginPassword").value;
 
-        hideSuggestions();
+if(!validPhone(phone)){
+showMessage("Enter a valid 10-digit mobile number.","#ff7373");
+return;
+}
 
-    }
+const accounts=getAccounts();
+
+const account=accounts.find(item=>
+item.phone===phone && item.password===password
+);
+
+if(!account){
+showMessage("Incorrect mobile number or password.","#ff7373");
+return;
+}
+
+const name=account.name || "User";
+
+const remember=document.getElementById("remember").checked;
+
+openMusicWebsite(name,remember);
 
 });
 
+/* =================================
+   4. PERMANENT LOGIN SYSTEM
+================================= */
 
-// Keyboard support.
+function openMusicWebsite(name){
 
-searchInput.addEventListener("keydown",event => {
+    name = String(name || "User").trim() || "User";
 
-    if(event.key === "Enter") {
+    // ALWAYS SAVE LOGIN PERMANENTLY
+    localStorage.setItem(LOGIN_KEY, "true");
+    localStorage.setItem(USER_KEY, name);
 
-        event.preventDefault();
+    // Remove temporary session login
+    sessionStorage.removeItem(LOGIN_KEY);
+    sessionStorage.removeItem(USER_KEY);
 
-        hideSuggestions();
+    // Display personalized greeting
+    document.getElementById("welcomeName").textContent = name;
 
-        searchMusic();
+    // Open music website
+    loginPage.style.display = "none";
+    musicPage.style.display = "block";
 
-    }
+    document.body.style.overflowX = "hidden";
 
-    if(event.key === "Escape") {
-
-        hideSuggestions();
-
-    }
-
-});
-
-
-// ==========================================
-// 8. YOUTUBE MUSIC SEARCH
-// ==========================================
-
-async function searchMusic(pageToken = "") {
-
-    const query = searchInput.value.trim();
-
-    if(
-        !API_KEY ||
-        API_KEY === "YOUR_YOUTUBE_API_KEY"
-    ) {
-
-        showStatus(
-            "Please add your YouTube API key in JavaScript.",
-            true
-        );
-
-        return;
-
-    }
-
-    if(!query) {
-
-        showStatus(
-            "Enter a song or artist name first.",
-            true
-        );
-
-        return;
-
-    }
-
-    if(isSearching) return;
-
-    isSearching = true;
-
-    hideSuggestions();
-
-    $("searchBtn").disabled = true;
-
-    $("searchBtn").textContent = "SEARCHING...";
-
-    if(!pageToken) {
-
-        searchResults = [];
-
-        resultsContainer.innerHTML = "";
-
-        nextPageToken = "";
-
-        moreBtn.style.display = "none";
-
-        saveSearchHistory(query);
-
-    }
-
-    showStatus("Discovering beautiful music for you...");
-
-    try {
-
-        const params = new URLSearchParams({
-
-            part:"snippet",
-            q:query,
-            type:"video",
-            maxResults:String(MAX_RESULTS),
-            regionCode:REGION,
-            relevanceLanguage:"en",
-            safeSearch:"strict",
-            videoEmbeddable:"true",
-            order:selectedOrder,
-            key:API_KEY
-
-        });
-
-        if(pageToken) {
-
-            params.set("pageToken",pageToken);
-
-        }
-
-        const response = await fetch(
-            API_URL + "?" + params.toString()
-        );
-
-        const data = await response.json();
-
-        if(!response.ok) {
-
-            throw new Error(
-                data.error?.message ||
-                "YouTube API request failed."
-            );
-
-        }
-
-        const videos = (data.items || [])
-
-            .filter(item =>
-                item.id &&
-                item.id.kind === "youtube#video" &&
-                item.id.videoId
-            )
-
-            .map(item => ({
-
-                id:item.id.videoId,
-
-                title:item.snippet.title,
-
-                channel:item.snippet.channelTitle,
-
-                description:item.snippet.description,
-
-                thumbnail:
-                    item.snippet.thumbnails?.high?.url ||
-                    item.snippet.thumbnails?.medium?.url ||
-                    item.snippet.thumbnails?.default?.url ||
-                    "",
-
-                published:item.snippet.publishedAt
-
-            }));
-
-        searchResults = pageToken
-            ? [...searchResults,...videos]
-            : videos;
-
-        nextPageToken = data.nextPageToken || "";
-
-        displayResults(videos,Boolean(pageToken));
-
-        $("resultTitle").textContent =
-            "Results for: " + query;
-
-        $("resultCount").textContent =
-            searchResults.length + " videos";
-
-        moreBtn.style.display =
-            nextPageToken ? "block" : "none";
-
-        if(!searchResults.length) {
-
-            showStatus(
-                "No results found. Try another search."
-            );
-
-        } else {
-
-            statusBox.textContent = "";
-
-        }
-
-    } catch(error) {
-
-        showStatus(
-            "Error: " + error.message +
-            " Check API key, restrictions and quota.",
-            true
-        );
-
-        console.error(error);
-
-    } finally {
-
-        isSearching = false;
-
-        $("searchBtn").disabled = false;
-
-        $("searchBtn").textContent = "SEARCH ↗";
-
-    }
-
-}
-
-
-// ==========================================
-// 9. DISPLAY SEARCH RESULTS
-// ==========================================
-
-function displayResults(videos,append = false) {
-
-    if(!append) {
-
-        resultsContainer.innerHTML = "";
-
-    }
-
-    videos.forEach(video => {
-
-        const card = document.createElement("article");
-
-        card.className = "video-card";
-
-        const image = document.createElement("img");
-
-        image.className = "thumbnail";
-
-        image.src = video.thumbnail;
-
-        image.alt = video.title;
-
-        image.loading = "lazy";
-
-        image.addEventListener("click",() => {
-
-            currentPlaylistIndex = -1;
-
-            playSong(video);
-
-        });
-
-        const details = document.createElement("div");
-
-        details.className = "video-details";
-
-        const title = document.createElement("h3");
-
-        title.textContent = video.title;
-
-        const channel = document.createElement("p");
-
-        channel.textContent = video.channel;
-
-        const buttons = document.createElement("div");
-
-        buttons.className = "card-buttons";
-
-        const playButton = document.createElement("button");
-
-        playButton.className = "small-btn";
-
-        playButton.textContent = "▶ PLAY";
-
-        playButton.addEventListener("click",() => {
-
-            currentPlaylistIndex = -1;
-
-            playSong(video);
-
-        });
-
-        const addButton = document.createElement("button");
-
-        addButton.className = "small-btn";
-
-        addButton.textContent = "+ PLAYLIST";
-
-        addButton.addEventListener("click",() => {
-
-            addToPlaylist(video);
-
-        });
-
-        buttons.append(playButton,addButton);
-
-        details.append(title,channel,buttons);
-
-        card.append(image,details);
-
-        resultsContainer.appendChild(card);
-
-    });
-
-}
-
-
-// ==========================================
-// 10. LOAD MORE
-// ==========================================
-
-function loadMore() {
-
-    if(nextPageToken) {
-
-        searchMusic(nextPageToken);
-
-    }
-
-}
-
-
-// ==========================================
-// 11. SEARCH FILTERS
-// ==========================================
-
-document.querySelectorAll(".filter").forEach(button => {
-
-    button.addEventListener("click",() => {
-
-        document.querySelectorAll(".filter")
-            .forEach(item =>
-                item.classList.remove("active")
-            );
-
-        button.classList.add("active");
-
-        selectedOrder = button.dataset.order;
-
-        if(searchInput.value.trim()) {
-
-            searchMusic();
-
-        }
-
-    });
-
-});
-
-
-// ==========================================
-// 12. YOUTUBE IFRAME PLAYER
-// ==========================================
-
-function onYouTubeIframeAPIReady() {
-
-    player = new YT.Player("youtubePlayer", {
-
-        width:"100%",
-        height:"100%",
-        videoId:"",
-
-        playerVars: {
-
-            playsinline:1,
-            controls:1,
-            rel:0,
-            enablejsapi:1
-
-        },
-
-        events: {
-
-            onReady:function() {
-
-                playerReady = true;
-
-                console.log("MY MUSIC Player Ready");
-
-            },
-
-            onStateChange:function(event) {
-
-                if(event.data === YT.PlayerState.PLAYING) {
-
-                    isPlaying = true;
-
-                    $("playBtn").textContent = "Ⅱ";
-
-                    $("visualizer").classList.add("playing");
-
-                }
-
-                else if(
-                    event.data === YT.PlayerState.PAUSED ||
-                    event.data === YT.PlayerState.ENDED
-                ) {
-
-                    isPlaying = false;
-
-                    $("playBtn").textContent = "▶";
-
-                    $("visualizer").classList.remove("playing");
-
-                }
-
-                if(event.data === YT.PlayerState.ENDED) {
-
-                    nextSong();
-
-                }
-
-            },
-
-            onError:function(event) {
-
-                isPlaying = false;
-
-                $("playBtn").textContent = "▶";
-
-                $("visualizer").classList.remove("playing");
-
-                showStatus(
-                    "This video cannot be played here. Try another video.",
-                    true
-                );
-
-                console.error(
-                    "YouTube player error:",
-                    event.data
-                );
-
-            }
-
-        }
-
-    });
-
-}
-
-
-// ==========================================
-// 13. WATCH HISTORY MANAGEMENT
-// ==========================================
-
-function addToHistory(video) {
-
-    if(!video || !video.id) return;
-
-    // Remove the old entry so the latest play moves to the top.
-
-    watchHistory = watchHistory.filter(
-        song => song.id !== video.id
-    );
-
-    const historyVideo = {
-
-        ...video,
-
-        watchedAt:new Date().toISOString()
-
-    };
-
-    watchHistory.unshift(historyVideo);
-
-    // Keep the latest 50 watched videos.
-
-    watchHistory = watchHistory.slice(0,50);
-
-    saveStorage(
-        "musicWatchHistory",
-        watchHistory
-    );
-
+    renderPlaylist();
     renderHistory();
 
-}
+    window.scrollTo(0, 0);
 
-
-function removeFromHistory(index) {
-
-    watchHistory.splice(index,1);
-
-    saveStorage(
-        "musicWatchHistory",
-        watchHistory
-    );
-
-    renderHistory();
-
-}
-
-
-function clearHistory() {
-
-    if(!watchHistory.length) return;
-
-    if(!confirm("Clear your entire watch history?")) return;
-
-    watchHistory = [];
-
-    saveStorage(
-        "musicWatchHistory",
-        watchHistory
-    );
-
-    renderHistory();
-
-}
-
-
-function formatWatchedTime(dateString) {
-
-    if(!dateString) return "Recently played";
-
-    const date = new Date(dateString);
-
-    if(Number.isNaN(date.getTime())) {
-        return "Recently played";
+    if (!starsStarted) {
+        resizeCanvas();
+        starsStarted = true;
+        drawStars();
     }
 
-    return date.toLocaleString([],{
-        day:"numeric",
-        month:"short",
-        hour:"2-digit",
-        minute:"2-digit"
-    });
-
 }
 
+/* =================================
+   5. DEMO GUEST LOGIN
+================================= */
 
-function renderHistory() {
+document.getElementById("guestBtn").addEventListener("click",()=>{
 
-    const container = $("historyItems");
+openMusicWebsite("Demo Guest");
 
-    $("historyCount").textContent =
-        watchHistory.length + " videos watched";
+});
 
-    container.innerHTML = "";
+/* =================================
+   6. FORGOT PASSWORD
+================================= */
 
-    if(!watchHistory.length) {
+document.getElementById("forgot").addEventListener("click",event=>{
 
-        const empty = document.createElement("div");
+event.preventDefault();
 
-        empty.className = "empty";
+showMessage(
+"Password reset is not available in demo mode. Contact your administrator.",
+"#ff72d2"
+);
 
-        empty.textContent =
-            "♫ No recently played videos yet. Start listening to build your history.";
+});
 
-        container.appendChild(empty);
+/* =================================
+   7. LOGOUT - CLEAR PERMANENT LOGIN
+================================= */
 
+document.getElementById("logoutBtn").addEventListener("click", () => {
+
+    if (!confirm("Are you sure you want to logout from GEET?")) {
         return;
-
     }
 
-    watchHistory.forEach((song,index) => {
+    // Clear permanent login
+    localStorage.removeItem(LOGIN_KEY);
+    localStorage.removeItem(USER_KEY);
 
-        const item = document.createElement("div");
+    // Clear temporary login
+    sessionStorage.removeItem(LOGIN_KEY);
+    sessionStorage.removeItem(USER_KEY);
 
-        item.className = "playlist-item";
-
-        const image = document.createElement("img");
-
-        image.src = song.thumbnail || "";
-
-        image.alt = song.title;
-
-        image.loading = "lazy";
-
-        const text = document.createElement("div");
-
-        text.className = "playlist-text";
-
-        const title = document.createElement("h4");
-
-        title.textContent = song.title;
-
-        const channel = document.createElement("p");
-
-        channel.textContent =
-            song.channel || "YouTube";
-
-        const time = document.createElement("p");
-
-        time.className = "history-time";
-
-        time.textContent =
-            "◷ " + formatWatchedTime(song.watchedAt);
-
-        text.append(title,channel,time);
-
-        const play = document.createElement("button");
-
-        play.textContent = "▶";
-
-        play.setAttribute(
-            "aria-label",
-            "Replay " + song.title
-        );
-
-        play.addEventListener("click",() => {
-
-            currentPlaylistIndex = -1;
-
-            playSong(song);
-
-        });
-
-        const remove = document.createElement("button");
-
-        remove.textContent = "✕";
-
-        remove.setAttribute(
-            "aria-label",
-            "Remove " + song.title + " from history"
-        );
-
-        remove.addEventListener("click",() => {
-
-            removeFromHistory(index);
-
-        });
-
-        item.append(image,text,play,remove);
-
-        container.appendChild(item);
-
-    });
-
-}
-
-
-// ==========================================
-// 14. PLAY SONG
-// ==========================================
-
-function playSong(video) {
-
-    if(!playerReady) {
-
-        showStatus(
-            "YouTube player is still loading. Please wait.",
-            true
-        );
-
-        return;
-
+    // Stop music
+    if (playerReady && player) {
+        player.stopVideo();
     }
 
-    if(!video || !video.id) return;
+    // Close music website
+    musicPage.style.display = "none";
 
-    currentVideo = video;
+    // Show login page
+    loginPage.style.display = "flex";
 
-    $("currentTitle").textContent = video.title;
+    // Reset forms
+    loginForm.reset();
+    registerForm.reset();
 
-    $("currentChannel").textContent = video.channel;
+    // Open login form
+    switchMode("login");
 
-    $("currentThumbnail").src = video.thumbnail;
+    window.scrollTo(0, 0);
 
-    // Add the video to recently played history.
+});
 
-    addToHistory(video);
+/* =================================
+   8. AUTO LOGIN - PERMANENT
+================================= */
 
-    // Load video using official YouTube embedded player.
+window.addEventListener("DOMContentLoaded", () => {
 
-    player.loadVideoById(video.id);
+    $("year").textContent = new Date().getFullYear();
 
-    $("player").scrollIntoView({
-        behavior:"smooth"
-    });
+    const isLoggedIn =
+        localStorage.getItem(LOGIN_KEY) === "true";
 
-}
+    if (isLoggedIn) {
 
+        const savedName =
+            localStorage.getItem(USER_KEY) || "Returning User";
 
-// ==========================================
-// 15. PLAYER CONTROLS
-// ==========================================
-
-function togglePlay() {
-
-    if(!playerReady) return;
-
-    const state = player.getPlayerState();
-
-    if(state === YT.PlayerState.PLAYING) {
-
-        player.pauseVideo();
-
-    } else if(currentVideo) {
-
-        player.playVideo();
-
-    } else if(searchResults.length) {
-
-        currentPlaylistIndex = -1;
-
-        playSong(searchResults[0]);
-
-    }
-
-}
-
-
-// ==========================================
-// 16. PLAYLIST MANAGEMENT
-// ==========================================
-
-function addToPlaylist(video) {
-
-    const exists = playlist.some(
-        song => song.id === video.id
-    );
-
-    if(exists) {
-
-        alert("This song is already in your playlist.");
-
-        return;
-
-    }
-
-    playlist.push(video);
-
-    savePlaylist();
-
-    renderPlaylist();
-
-    alert("Added to your music playlist!");
-
-}
-
-
-function removeFromPlaylist(index) {
-
-    playlist.splice(index,1);
-
-    if(currentPlaylistIndex === index) {
-
-        currentPlaylistIndex = -1;
-
-    } else if(currentPlaylistIndex > index) {
-
-        currentPlaylistIndex--;
-
-    }
-
-    savePlaylist();
-
-    renderPlaylist();
-
-}
-
-
-function renderPlaylist() {
-
-    const container = $("playlistItems");
-
-    $("playlistCount").textContent =
-        playlist.length + " songs saved";
-
-    container.innerHTML = "";
-
-    if(!playlist.length) {
-
-        const empty = document.createElement("div");
-
-        empty.className = "empty";
-
-        empty.textContent =
-            "✦ Your playlist is empty. Search and add your favourite songs.";
-
-        container.appendChild(empty);
-
-        return;
-
-    }
-
-    playlist.forEach((song,index) => {
-
-        const item = document.createElement("div");
-
-        item.className = "playlist-item";
-
-        if(index === currentPlaylistIndex) {
-
-            item.classList.add("active");
-
-        }
-
-        const image = document.createElement("img");
-
-        image.src = song.thumbnail || "";
-
-        image.alt = song.title;
-
-        const text = document.createElement("div");
-
-        text.className = "playlist-text";
-
-        const title = document.createElement("h4");
-
-        title.textContent = song.title;
-
-        const channel = document.createElement("p");
-
-        channel.textContent =
-            song.channel || "YouTube";
-
-        text.append(title,channel);
-
-        const play = document.createElement("button");
-
-        play.textContent = "▶";
-
-        play.setAttribute(
-            "aria-label",
-            "Play " + song.title
-        );
-
-        play.addEventListener("click",() => {
-
-            playPlaylistSong(index);
-
-        });
-
-        const remove = document.createElement("button");
-
-        remove.textContent = "✕";
-
-        remove.setAttribute(
-            "aria-label",
-            "Remove " + song.title
-        );
-
-        remove.addEventListener("click",() => {
-
-            removeFromPlaylist(index);
-
-        });
-
-        item.append(image,text,play,remove);
-
-        container.appendChild(item);
-
-    });
-
-}
-
-
-function playPlaylistSong(index) {
-
-    const song = playlist[index];
-
-    if(!song) return;
-
-    currentPlaylistIndex = index;
-
-    renderPlaylist();
-
-    playSong(song);
-
-}
-
-
-function clearPlaylist() {
-
-    if(!playlist.length) return;
-
-    if(!confirm("Clear your entire playlist?")) return;
-
-    playlist = [];
-
-    currentPlaylistIndex = -1;
-
-    savePlaylist();
-
-    renderPlaylist();
-
-}
-
-
-// ==========================================
-// 17. NEXT AND PREVIOUS
-// ==========================================
-
-function nextSong() {
-
-    if(!playlist.length) {
-
-        if(searchResults.length) {
-
-            const currentIndex = searchResults.findIndex(
-                song => song.id === currentVideo?.id
-            );
-
-            const nextIndex =
-                (currentIndex + 1) % searchResults.length;
-
-            playSong(searchResults[nextIndex]);
-
-        }
-
-        return;
-
-    }
-
-    if(currentPlaylistIndex === -1) {
-
-        const index = playlist.findIndex(
-            song => song.id === currentVideo?.id
-        );
-
-        currentPlaylistIndex = index >= 0 ? index : 0;
+        // Automatically open GEET
+        openMusicWebsite(savedName);
 
     } else {
 
-        currentPlaylistIndex =
-            (currentPlaylistIndex + 1) % playlist.length;
+        // Show login page
+        loginPage.style.display = "flex";
+        musicPage.style.display = "none";
 
     }
 
-    renderPlaylist();
+});
 
-    playSong(playlist[currentPlaylistIndex]);
+/* =================================
+   9. LOGIN FLOATING MUSIC NOTES
+================================= */
 
-}
+const loginMusic=document.getElementById("loginMusic");
 
+const musicSymbols=["♪","♫","♬","♩","𝄞","✧","♡"];
 
-function previousSong() {
+for(let i=0;i<35;i++){
 
-    if(!playlist.length) {
+const note=document.createElement("span");
 
-        if(searchResults.length) {
+note.className="login-note";
+note.textContent=musicSymbols[Math.floor(Math.random()*musicSymbols.length)];
 
-            const currentIndex = searchResults.findIndex(
-                song => song.id === currentVideo?.id
-            );
+note.style.left=Math.random()*100+"%";
+note.style.animationDuration=(12+Math.random()*20)+"s";
+note.style.animationDelay=(-Math.random()*25)+"s";
+note.style.fontSize=(17+Math.random()*28)+"px";
 
-            const previousIndex =
-                currentIndex <= 0
-                    ? searchResults.length - 1
-                    : currentIndex - 1;
-
-            playSong(searchResults[previousIndex]);
-
-        }
-
-        return;
-
-    }
-
-    if(currentPlaylistIndex === -1) {
-
-        const index = playlist.findIndex(
-            song => song.id === currentVideo?.id
-        );
-
-        currentPlaylistIndex = index >= 0 ? index : 0;
-
-    } else {
-
-        currentPlaylistIndex =
-            (currentPlaylistIndex - 1 + playlist.length) %
-            playlist.length;
-
-    }
-
-    renderPlaylist();
-
-    playSong(playlist[currentPlaylistIndex]);
+loginMusic.appendChild(note);
 
 }
 
+/* LOGIN PARTICLES */
 
-// ==========================================
-// 18. STATUS MESSAGE
-// ==========================================
+const loginParticles=document.getElementById("loginParticles");
 
-function showStatus(message,error = false) {
+for(let i=0;i<65;i++){
 
-    statusBox.textContent = message;
+const star=document.createElement("span");
 
-    statusBox.className =
-        error ? "message error" : "message";
+star.className="star";
+star.style.left=Math.random()*100+"%";
+star.style.top=Math.random()*100+"%";
+star.style.animationDelay=Math.random()*3+"s";
+star.style.opacity=Math.random();
+
+loginParticles.appendChild(star);
 
 }
 
+/* =================================
+   10. YOUTUBE API CONFIGURATION
+================================= */
 
-// ==========================================
-// 19. FLOATING MUSICAL NOTES
-// ==========================================
+// Enter your NEW restricted YouTube Data API key.
 
-const musicBackground = $("kground");
+const API_KEY="AIzaSyCfzspSQbkNdQG7OvGEEJ5im64Vt170OCg";
 
-const musicalSymbols = [
-    "♪","♫","♬","♩","𝄞","✧","♡"
+const API_URL="https://www.googleapis.com/youtube/v3/search";
+
+const MAX_RESULTS=15;
+const REGION="IN";
+
+/* =================================
+   11. APPLICATION STATE
+================================= */
+
+let player=null;
+let playerReady=false;
+let currentVideo=null;
+
+let searchResults=[];
+let nextPageToken="";
+let selectedOrder="relevance";
+
+let playlist=loadStorage("musicPlaylist");
+let watchHistory=loadStorage("musicWatchHistory");
+let searchHistory=loadStorage("musicSearchHistory");
+
+let currentPlaylistIndex=-1;
+let isPlaying=false;
+let isSearching=false;
+let suggestionTimer=null;
+
+/* =================================
+   12. DOM REFERENCES
+================================= */
+
+const $=id=>document.getElementById(id);
+
+const searchInput=$("searchInput");
+const resultsContainer=$("results");
+const statusBox=$("status");
+const moreBtn=$("moreBtn");
+const suggestionsBox=$("suggestions");
+
+/* =================================
+   13. LOCAL STORAGE
+================================= */
+
+function loadStorage(key){
+
+try{
+
+const saved=localStorage.getItem(key);
+const parsed=saved?JSON.parse(saved):[];
+
+return Array.isArray(parsed)?parsed:[];
+
+}catch(error){
+
+console.error("Storage read error:",error);
+return [];
+
+}
+
+}
+
+function saveStorage(key,data){
+
+try{
+
+localStorage.setItem(key,JSON.stringify(data));
+return true;
+
+}catch(error){
+
+console.error("Storage save error:",error);
+alert("Unable to save data. Browser storage may be full.");
+return false;
+
+}
+
+}
+
+/* =================================
+   14. MOBILE NAVIGATION
+================================= */
+
+function toggleMenu(){
+
+const nav=$("mainNav");
+const button=$("menuToggle");
+
+const opened=nav.classList.toggle("open");
+
+button.textContent=opened?"✕":"☰";
+button.setAttribute("aria-expanded",String(opened));
+
+}
+
+$("menuToggle").addEventListener("click",toggleMenu);
+
+document.querySelectorAll("#mainNav a").forEach(link=>{
+
+link.addEventListener("click",()=>{
+
+$("mainNav").classList.remove("open");
+$("menuToggle").textContent="☰";
+$("menuToggle").setAttribute("aria-expanded","false");
+
+});
+
+});
+
+/* =================================
+   15. SEARCH HISTORY
+================================= */
+
+function saveSearchHistory(query){
+
+query=query.trim();
+if(!query)return;
+
+searchHistory=searchHistory.filter(
+item=>item.toLowerCase()!==query.toLowerCase()
+);
+
+searchHistory.unshift(query);
+searchHistory=searchHistory.slice(0,15);
+
+saveStorage("musicSearchHistory",searchHistory);
+
+}
+
+function clearSearchHistory(){
+
+if(!searchHistory.length)return;
+if(!confirm("Clear all recent searches?"))return;
+
+searchHistory=[];
+
+saveStorage("musicSearchHistory",searchHistory);
+showSuggestions(searchInput.value);
+
+}
+
+/* =================================
+   16. LIVE SEARCH SUGGESTIONS
+================================= */
+
+const popularSuggestions=[
+"Arijit Singh",
+"Shreya Ghoshal",
+"Hindi romantic songs",
+"Bollywood hits",
+"Latest Bollywood songs",
+"Lofi songs",
+"English pop songs",
+"Punjabi songs",
+"Atif Aslam",
+"Taylor Swift",
+"A.R. Rahman",
+"KK songs",
+"Sonu Nigam"
 ];
 
-function createMusicNotes() {
+function getSuggestions(query){
 
-    for(let i=0;i<20;i++) {
+const normalized=query.toLowerCase().trim();
 
-        const note = document.createElement("div");
+let suggestions=[];
 
-        note.className = "music-note";
+searchHistory.forEach(item=>{
 
-        note.textContent =
-            musicalSymbols[
-                Math.floor(Math.random()*musicalSymbols.length)
-            ];
+if(item.toLowerCase().includes(normalized)&&
+!suggestions.some(s=>s.toLowerCase()===item.toLowerCase())){
 
-        note.style.left = Math.random()*100+"%";
+suggestions.push(item);
 
-        note.style.animationDuration =
-            (12+Math.random()*20)+"s";
+}
 
-        note.style.animationDelay =
-            (-Math.random()*25)+"s";
+});
 
-        note.style.fontSize =
-            (18+Math.random()*25)+"px";
+popularSuggestions.forEach(item=>{
 
-        musicBackground.appendChild(note);
+if(item.toLowerCase().includes(normalized)&&
+!suggestions.some(s=>s.toLowerCase()===item.toLowerCase())){
 
-    }
+suggestions.push(item);
+
+}
+
+});
+
+return suggestions.slice(0,8);
+
+}
+
+function showSuggestions(query=""){
+
+const cleanQuery=query.trim();
+
+if(!cleanQuery){
+
+const recent=searchHistory.slice(0,6);
+
+if(!recent.length){
+suggestionsBox.classList.remove("show");
+return;
+}
+
+renderSuggestionList(recent,"RECENT SEARCHES",true);
+return;
+
+}
+
+const suggestions=getSuggestions(cleanQuery);
+
+if(!suggestions.length){
+
+suggestionsBox.innerHTML=`
+<div class="suggestion-empty">
+No suggestions found. Press SEARCH to discover music.
+</div>`;
+
+suggestionsBox.classList.add("show");
+return;
+
+}
+
+renderSuggestionList(suggestions,"SUGGESTED MUSIC",false);
+
+}
+
+function renderSuggestionList(items,heading,isRecent){
+
+suggestionsBox.innerHTML="";
+
+const header=document.createElement("div");
+header.className="suggestion-heading";
+
+const title=document.createElement("span");
+title.textContent=heading;
+
+header.appendChild(title);
+
+if(isRecent){
+
+const clear=document.createElement("button");
+
+clear.textContent="CLEAR";
+
+clear.onclick=event=>{
+event.stopPropagation();
+clearSearchHistory();
+};
+
+header.appendChild(clear);
+
+}
+
+suggestionsBox.appendChild(header);
+
+items.forEach(item=>{
+
+const row=document.createElement("div");
+row.className="suggestion-item";
+row.tabIndex=0;
+
+const icon=document.createElement("span");
+icon.className="suggestion-icon";
+icon.textContent=isRecent?"◷":"♫";
+
+const text=document.createElement("span");
+text.textContent=item;
+
+const arrow=document.createElement("span");
+arrow.textContent="↗";
+
+row.append(icon,text,arrow);
+
+row.addEventListener("click",()=>selectSuggestion(item));
+
+row.addEventListener("keydown",event=>{
+if(event.key==="Enter")selectSuggestion(item);
+});
+
+suggestionsBox.appendChild(row);
+
+});
+
+suggestionsBox.classList.add("show");
+
+}
+
+function selectSuggestion(query){
+
+searchInput.value=query;
+hideSuggestions();
+searchMusic();
+
+}
+
+function hideSuggestions(){
+suggestionsBox.classList.remove("show");
+}
+
+searchInput.addEventListener("input",()=>{
+
+clearTimeout(suggestionTimer);
+
+suggestionTimer=setTimeout(()=>{
+showSuggestions(searchInput.value);
+},120);
+
+});
+
+searchInput.addEventListener("focus",()=>{
+showSuggestions(searchInput.value);
+});
+
+document.addEventListener("click",event=>{
+
+if(!event.target.closest(".suggestion-wrapper")){
+hideSuggestions();
+}
+
+});
+
+searchInput.addEventListener("keydown",event=>{
+
+if(event.key==="Enter"){
+event.preventDefault();
+hideSuggestions();
+searchMusic();
+}
+
+if(event.key==="Escape")hideSuggestions();
+
+});
+
+/* =================================
+   17. YOUTUBE MUSIC SEARCH
+================================= */
+
+async function searchMusic(pageToken=""){
+
+const query=searchInput.value.trim();
+
+if(!API_KEY||API_KEY==="YOUR_YOUTUBE_API_KEY"){
+
+showStatus("Add your YouTube Data API key in the JavaScript configuration.",true);
+return;
+
+}
+
+if(!query){
+
+showStatus("Enter a song or artist name first.",true);
+return;
+
+}
+
+if(isSearching)return;
+
+isSearching=true;
+
+hideSuggestions();
+
+$("searchBtn").disabled=true;
+$("searchBtn").textContent="SEARCHING...";
+
+if(!pageToken){
+
+searchResults=[];
+resultsContainer.innerHTML="";
+nextPageToken="";
+moreBtn.style.display="none";
+
+saveSearchHistory(query);
+
+}
+
+showStatus("Discovering beautiful music for you...");
+
+try{
+
+const params=new URLSearchParams({
+
+part:"snippet",
+q:query,
+type:"video",
+maxResults:String(MAX_RESULTS),
+regionCode:REGION,
+relevanceLanguage:"en",
+safeSearch:"strict",
+videoEmbeddable:"true",
+order:selectedOrder,
+key:API_KEY
+
+});
+
+if(pageToken)params.set("pageToken",pageToken);
+
+const response=await fetch(API_URL+"?"+params.toString());
+
+const data=await response.json();
+
+if(!response.ok){
+throw new Error(data.error?.message||"YouTube API request failed.");
+}
+
+const videos=(data.items||[])
+
+.filter(item=>item.id?.kind==="youtube#video"&&item.id.videoId)
+
+.map(item=>({
+
+id:item.id.videoId,
+title:item.snippet.title,
+channel:item.snippet.channelTitle,
+description:item.snippet.description,
+
+thumbnail:
+item.snippet.thumbnails?.high?.url||
+item.snippet.thumbnails?.medium?.url||
+item.snippet.thumbnails?.default?.url||"",
+
+published:item.snippet.publishedAt
+
+}));
+
+searchResults=pageToken?[...searchResults,...videos]:videos;
+
+nextPageToken=data.nextPageToken||"";
+
+displayResults(videos,Boolean(pageToken));
+
+$("resultTitle").textContent="Results for: "+query;
+$("resultCount").textContent=searchResults.length+" videos";
+
+moreBtn.style.display=nextPageToken?"block":"none";
+
+if(!searchResults.length){
+showStatus("No results found. Try another search.");
+}else{
+statusBox.textContent="";
+}
+
+}catch(error){
+
+showStatus("Error: "+error.message+" Check your API key, restrictions and quota.",true);
+console.error(error);
+
+}finally{
+
+isSearching=false;
+$("searchBtn").disabled=false;
+$("searchBtn").textContent="SEARCH ↗";
+
+}
+
+}
+
+$("searchBtn").addEventListener("click",()=>searchMusic());
+
+$("moreBtn").addEventListener("click",loadMore);
+
+/* =================================
+   18. DISPLAY SEARCH RESULTS
+================================= */
+
+function displayResults(videos,append=false){
+
+if(!append)resultsContainer.innerHTML="";
+
+videos.forEach(video=>{
+
+const card=document.createElement("article");
+card.className="video-card";
+
+const image=document.createElement("img");
+image.className="thumbnail";
+image.src=video.thumbnail;
+image.alt=video.title;
+image.loading="lazy";
+
+image.addEventListener("click",()=>{
+currentPlaylistIndex=-1;
+playSong(video);
+});
+
+const details=document.createElement("div");
+details.className="video-details";
+
+const title=document.createElement("h3");
+title.textContent=video.title;
+
+const channel=document.createElement("p");
+channel.textContent=video.channel;
+
+const buttons=document.createElement("div");
+buttons.className="card-buttons";
+
+const playButton=document.createElement("button");
+playButton.className="small-btn";
+playButton.textContent="▶ PLAY";
+
+playButton.addEventListener("click",()=>{
+currentPlaylistIndex=-1;
+playSong(video);
+});
+
+const addButton=document.createElement("button");
+addButton.className="small-btn";
+addButton.textContent="+ PLAYLIST";
+
+addButton.addEventListener("click",()=>{
+addToPlaylist(video);
+});
+
+buttons.append(playButton,addButton);
+details.append(title,channel,buttons);
+card.append(image,details);
+
+resultsContainer.appendChild(card);
+
+});
+
+}
+
+/* =================================
+   19. LOAD MORE
+================================= */
+
+function loadMore(){
+if(nextPageToken)searchMusic(nextPageToken);
+}
+
+/* =================================
+   20. SEARCH FILTERS
+================================= */
+
+document.querySelectorAll(".filter").forEach(button=>{
+
+button.addEventListener("click",()=>{
+
+document.querySelectorAll(".filter").forEach(item=>{
+item.classList.remove("active");
+});
+
+button.classList.add("active");
+
+selectedOrder=button.dataset.order;
+
+if(searchInput.value.trim())searchMusic();
+
+});
+
+});
+
+/* =================================
+   21. YOUTUBE IFRAME PLAYER
+================================= */
+
+function onYouTubeIframeAPIReady(){
+
+player=new YT.Player("youtubePlayer",{
+
+width:"100%",
+height:"100%",
+videoId:"",
+
+playerVars:{
+playsinline:1,
+controls:1,
+rel:0,
+enablejsapi:1
+},
+
+events:{
+
+onReady:function(){
+
+playerReady=true;
+console.log("GEET Player Ready");
+
+},
+
+onStateChange:function(event){
+
+if(event.data===YT.PlayerState.PLAYING){
+
+isPlaying=true;
+$("playBtn").textContent="Ⅱ";
+$("visualizer").classList.add("playing");
+
+}
+
+else if(
+event.data===YT.PlayerState.PAUSED||
+event.data===YT.PlayerState.ENDED
+){
+
+isPlaying=false;
+$("playBtn").textContent="▶";
+$("visualizer").classList.remove("playing");
+
+}
+
+if(event.data===YT.PlayerState.ENDED){
+nextSong();
+}
+
+},
+
+onError:function(event){
+
+isPlaying=false;
+$("playBtn").textContent="▶";
+$("visualizer").classList.remove("playing");
+
+showStatus("This video cannot be played here. Try another video.",true);
+
+console.error("YouTube player error:",event.data);
+
+}
+
+}
+
+});
+
+}
+
+/* =================================
+   22. WATCH HISTORY
+================================= */
+
+function addToHistory(video){
+
+if(!video||!video.id)return;
+
+watchHistory=watchHistory.filter(song=>song.id!==video.id);
+
+const historyVideo={
+...video,
+watchedAt:new Date().toISOString()
+};
+
+watchHistory.unshift(historyVideo);
+watchHistory=watchHistory.slice(0,50);
+
+saveStorage("musicWatchHistory",watchHistory);
+renderHistory();
+
+}
+
+function removeFromHistory(index){
+
+watchHistory.splice(index,1);
+
+saveStorage("musicWatchHistory",watchHistory);
+renderHistory();
+
+}
+
+function clearHistory(){
+
+if(!watchHistory.length)return;
+if(!confirm("Clear your entire watch history?"))return;
+
+watchHistory=[];
+
+saveStorage("musicWatchHistory",watchHistory);
+renderHistory();
+
+}
+
+$("clearHistoryBtn").addEventListener("click",clearHistory);
+
+function formatWatchedTime(dateString){
+
+if(!dateString)return "Recently played";
+
+const date=new Date(dateString);
+
+if(Number.isNaN(date.getTime()))return "Recently played";
+
+return date.toLocaleString([],{
+day:"numeric",
+month:"short",
+hour:"2-digit",
+minute:"2-digit"
+});
+
+}
+
+function renderHistory(){
+
+const container=$("historyItems");
+
+$("historyCount").textContent=watchHistory.length+" videos watched";
+
+container.innerHTML="";
+
+if(!watchHistory.length){
+
+const empty=document.createElement("div");
+empty.className="empty";
+
+empty.textContent="♫ No recently played videos yet. Start listening to build your history.";
+
+container.appendChild(empty);
+return;
+
+}
+
+watchHistory.forEach((song,index)=>{
+
+const item=document.createElement("div");
+item.className="playlist-item";
+
+const image=document.createElement("img");
+image.src=song.thumbnail||"";
+image.alt=song.title;
+image.loading="lazy";
+
+const text=document.createElement("div");
+text.className="playlist-text";
+
+const title=document.createElement("h4");
+title.textContent=song.title;
+
+const channel=document.createElement("p");
+channel.textContent=song.channel||"YouTube";
+
+const time=document.createElement("p");
+time.className="history-time";
+time.textContent="◷ "+formatWatchedTime(song.watchedAt);
+
+text.append(title,channel,time);
+
+const play=document.createElement("button");
+play.textContent="▶";
+play.setAttribute("aria-label","Replay "+song.title);
+
+play.addEventListener("click",()=>{
+currentPlaylistIndex=-1;
+playSong(song);
+});
+
+const remove=document.createElement("button");
+remove.textContent="✕";
+remove.setAttribute("aria-label","Remove "+song.title+" from history");
+
+remove.addEventListener("click",()=>{
+removeFromHistory(index);
+});
+
+item.append(image,text,play,remove);
+container.appendChild(item);
+
+});
+
+}
+
+/* =================================
+   23. PLAY SONG
+================================= */
+
+function playSong(video){
+
+if(!playerReady){
+
+showStatus("YouTube player is still loading. Please wait.",true);
+return;
+
+}
+
+if(!video||!video.id)return;
+
+currentVideo=video;
+
+$("currentTitle").textContent=video.title;
+$("currentChannel").textContent=video.channel;
+$("currentThumbnail").src=video.thumbnail;
+
+addToHistory(video);
+
+player.loadVideoById(video.id);
+
+$("player").scrollIntoView({behavior:"smooth"});
+
+}
+
+/* =================================
+   24. PLAYER CONTROLS
+================================= */
+
+function togglePlay(){
+
+if(!playerReady)return;
+
+const state=player.getPlayerState();
+
+if(state===YT.PlayerState.PLAYING){
+
+player.pauseVideo();
+
+}else if(currentVideo){
+
+player.playVideo();
+
+}else if(searchResults.length){
+
+currentPlaylistIndex=-1;
+playSong(searchResults[0]);
+
+}
+
+}
+
+$("playBtn").addEventListener("click",togglePlay);
+
+/* =================================
+   25. PLAYLIST MANAGEMENT
+================================= */
+
+function addToPlaylist(video){
+
+const exists=playlist.some(song=>song.id===video.id);
+
+if(exists){
+alert("This song is already in your playlist.");
+return;
+}
+
+playlist.push(video);
+
+savePlaylist();
+renderPlaylist();
+
+alert("Added to your music playlist!");
+
+}
+
+function savePlaylist(){
+saveStorage("musicPlaylist",playlist);
+}
+
+function removeFromPlaylist(index){
+
+playlist.splice(index,1);
+
+if(currentPlaylistIndex===index){
+currentPlaylistIndex=-1;
+}else if(currentPlaylistIndex>index){
+currentPlaylistIndex--;
+}
+
+savePlaylist();
+renderPlaylist();
+
+}
+
+function renderPlaylist(){
+
+const container=$("playlistItems");
+
+$("playlistCount").textContent=playlist.length+" songs saved";
+
+container.innerHTML="";
+
+if(!playlist.length){
+
+const empty=document.createElement("div");
+empty.className="empty";
+
+empty.textContent="✦ Your playlist is empty. Search and add your favourite songs.";
+
+container.appendChild(empty);
+return;
+
+}
+
+playlist.forEach((song,index)=>{
+
+const item=document.createElement("div");
+item.className="playlist-item";
+
+if(index===currentPlaylistIndex)item.classList.add("active");
+
+const image=document.createElement("img");
+image.src=song.thumbnail||"";
+image.alt=song.title;
+
+const text=document.createElement("div");
+text.className="playlist-text";
+
+const title=document.createElement("h4");
+title.textContent=song.title;
+
+const channel=document.createElement("p");
+channel.textContent=song.channel||"YouTube";
+
+text.append(title,channel);
+
+const play=document.createElement("button");
+play.textContent="▶";
+play.setAttribute("aria-label","Play "+song.title);
+
+play.addEventListener("click",()=>{
+playPlaylistSong(index);
+});
+
+const remove=document.createElement("button");
+remove.textContent="✕";
+remove.setAttribute("aria-label","Remove "+song.title);
+
+remove.addEventListener("click",()=>{
+removeFromPlaylist(index);
+});
+
+item.append(image,text,play,remove);
+container.appendChild(item);
+
+});
+
+}
+
+function playPlaylistSong(index){
+
+const song=playlist[index];
+
+if(!song)return;
+
+currentPlaylistIndex=index;
+
+renderPlaylist();
+playSong(song);
+
+}
+
+function clearPlaylist(){
+
+if(!playlist.length)return;
+if(!confirm("Clear your entire playlist?"))return;
+
+playlist=[];
+currentPlaylistIndex=-1;
+
+savePlaylist();
+renderPlaylist();
+
+}
+
+$("clearPlaylistBtn").addEventListener("click",clearPlaylist);
+
+/* =================================
+   26. NEXT AND PREVIOUS
+================================= */
+
+function nextSong(){
+
+if(!playlist.length){
+
+if(searchResults.length){
+
+const currentIndex=searchResults.findIndex(
+song=>song.id===currentVideo?.id
+);
+
+const nextIndex=(currentIndex+1)%searchResults.length;
+
+playSong(searchResults[nextIndex]);
+
+}
+
+return;
+
+}
+
+if(currentPlaylistIndex===-1){
+
+const index=playlist.findIndex(song=>song.id===currentVideo?.id);
+
+currentPlaylistIndex=index>=0?index:0;
+
+}else{
+
+currentPlaylistIndex=(currentPlaylistIndex+1)%playlist.length;
+
+}
+
+renderPlaylist();
+playSong(playlist[currentPlaylistIndex]);
+
+}
+
+function previousSong(){
+
+if(!playlist.length){
+
+if(searchResults.length){
+
+const currentIndex=searchResults.findIndex(
+song=>song.id===currentVideo?.id
+);
+
+const previousIndex=currentIndex<=0
+?searchResults.length-1
+:currentIndex-1;
+
+playSong(searchResults[previousIndex]);
+
+}
+
+return;
+
+}
+
+if(currentPlaylistIndex===-1){
+
+const index=playlist.findIndex(song=>song.id===currentVideo?.id);
+
+currentPlaylistIndex=index>=0?index:0;
+
+}else{
+
+currentPlaylistIndex=
+(currentPlaylistIndex-1+playlist.length)%playlist.length;
+
+}
+
+renderPlaylist();
+playSong(playlist[currentPlaylistIndex]);
+
+}
+
+$("nextBtn").addEventListener("click",nextSong);
+$("previousBtn").addEventListener("click",previousSong);
+
+/* =================================
+   27. STATUS MESSAGE
+================================= */
+
+function showStatus(message,error=false){
+
+statusBox.textContent=message;
+statusBox.className=error?"message error":"message";
+
+}
+
+/* =================================
+   28. FLOATING MUSICAL NOTES
+================================= */
+
+const musicBackground=$("musicBackground");
+
+function createMusicNotes(){
+
+for(let i=0;i<25;i++){
+
+const note=document.createElement("div");
+
+note.className="music-note";
+
+note.textContent=
+musicSymbols[Math.floor(Math.random()*musicSymbols.length)];
+
+note.style.left=Math.random()*100+"%";
+note.style.animationDuration=(12+Math.random()*20)+"s";
+note.style.animationDelay=(-Math.random()*25)+"s";
+note.style.fontSize=(18+Math.random()*25)+"px";
+
+musicBackground.appendChild(note);
+
+}
 
 }
 
 createMusicNotes();
 
+/* =================================
+   29. ANIMATED LIGHT PARTICLES
+================================= */
 
-// ==========================================
-// 20. ANIMATED LIGHT PARTICLES
-// ==========================================
+const canvas=$("stars");
+const ctx=canvas.getContext("2d");
 
-const canvas = $("stars");
+let particles=[];
+let animationFrame=null;
+let starsStarted=false;
 
-const ctx = canvas.getContext("2d");
+function resizeCanvas(){
 
-let particles = [];
+const dpr=Math.min(window.devicePixelRatio||1,2);
 
-let animationFrame = null;
+canvas.width=window.innerWidth*dpr;
+canvas.height=window.innerHeight*dpr;
 
-function resizeCanvas() {
+canvas.style.width=window.innerWidth+"px";
+canvas.style.height=window.innerHeight+"px";
 
-    const dpr = Math.min(
-        window.devicePixelRatio || 1,
-        2
-    );
+ctx.setTransform(dpr,0,0,dpr,0,0);
 
-    canvas.width = window.innerWidth*dpr;
+particles=[];
 
-    canvas.height = window.innerHeight*dpr;
+const count=window.innerWidth<650?35:75;
 
-    canvas.style.width = window.innerWidth+"px";
+for(let i=0;i<count;i++){
 
-    canvas.style.height = window.innerHeight+"px";
+particles.push({
 
-    ctx.setTransform(dpr,0,0,dpr,0,0);
+x:Math.random()*window.innerWidth,
+y:Math.random()*window.innerHeight,
+size:Math.random()*2+.5,
+speed:Math.random()*.3+.05,
+alpha:Math.random()
 
-    particles = [];
-
-    const count =
-        window.innerWidth < 650 ? 35 : 75;
-
-    for(let i=0;i<count;i++) {
-
-        particles.push({
-
-            x:Math.random()*window.innerWidth,
-
-            y:Math.random()*window.innerHeight,
-
-            size:Math.random()*2+.5,
-
-            speed:Math.random()*.3+.05,
-
-            alpha:Math.random()
-
-        });
-
-    }
+});
 
 }
 
+}
 
-function drawStars() {
+function drawStars(){
 
-    ctx.clearRect(
-        0,0,window.innerWidth,window.innerHeight
-    );
+if(musicPage.style.display==="none"){
 
-    particles.forEach(p => {
-
-        p.y -= p.speed;
-
-        if(p.y < 0) {
-
-            p.y = window.innerHeight;
-
-            p.x = Math.random()*window.innerWidth;
-
-        }
-
-        p.alpha += .015;
-
-        const opacity =
-            .2+Math.abs(Math.sin(p.alpha))*.45;
-
-        ctx.beginPath();
-
-        ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
-
-        ctx.fillStyle =
-            `rgba(165,119,205,${opacity})`;
-
-        ctx.fill();
-
-    });
-
-    animationFrame = requestAnimationFrame(drawStars);
+animationFrame=null;
+return;
 
 }
 
+ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
 
-window.addEventListener("resize",resizeCanvas);
+particles.forEach(p=>{
 
+p.y-=p.speed;
+
+if(p.y<0){
+
+p.y=window.innerHeight;
+p.x=Math.random()*window.innerWidth;
+
+}
+
+p.alpha+=.015;
+
+const opacity=.2+Math.abs(Math.sin(p.alpha))*.45;
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+
+ctx.fillStyle=`rgba(165,119,205,${opacity})`;
+ctx.fill();
+
+});
+
+animationFrame=requestAnimationFrame(drawStars);
+
+}
+
+window.addEventListener("resize",()=>{
+
+if(musicPage.style.display!=="none"){
 resizeCanvas();
+}
 
-drawStars();
+});
 
+/* =================================
+   30. VISUALIZER BARS
+================================= */
 
-// ==========================================
-// 21. VISUALIZER BARS
-// ==========================================
+function createVisualizer(){
 
-function createVisualizer() {
+const visualizer=$("visualizer");
 
-    const visualizer = $("visualizer");
+for(let i=0;i<30;i++){
 
-    for(let i=0;i<30;i++) {
+const bar=document.createElement("div");
+bar.className="bar";
 
-        const bar = document.createElement("div");
+visualizer.appendChild(bar);
 
-        bar.className = "bar";
-
-        visualizer.appendChild(bar);
-
-    }
+}
 
 }
 
 createVisualizer();
 
-
-// ==========================================
-// 22. INITIALIZATION
-// ==========================================
+/* =================================
+   31. INITIALIZATION
+================================= */
 
 renderPlaylist();
-
 renderHistory();
 
-console.log("MY MUSIC initialized successfully.");
-
-console.log("Search suggestions enabled.");
-
-console.log("Recently played history enabled.");
+console.log("GEET Music Universe initialized.");
+console.log("Registration with Full Name enabled.");
+console.log("Personalized user greeting enabled.");
+console.log("Mobile authentication initialized.");
+console.log("Floating musical background initialized.");
+console.log("Music discovery initialized.");
+console.log("Playlist and watch history enabled.");
 
 </script>
 
